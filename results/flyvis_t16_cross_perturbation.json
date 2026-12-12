@@ -1,0 +1,40 @@
+{
+ "purpose": "does NS-probe generalise across perturbation TYPES?",
+ "perturbations": {
+  "r2": "within-edge n_syn redistribution (per-edge sums preserved)",
+  "gp": "global key-order permutation, structural sums broken"
+ },
+ "pre_registered": {
+  "min_d_struct": 0.5,
+  "vs_random_x": 2
+ },
+ "pca_dim": 16,
+ "lambda": 0.01,
+ "n_models": 5,
+ "cases": {
+  "fit_r2_test_r2": {
+   "d_struct": 0.499,
+   "d_amp": -0.007,
+   "d_pos": 0.0284
+  },
+  "fit_r2_test_gp": {
+   "d_struct": 0.5661,
+   "d_amp": -0.007,
+   "d_pos": 0.0284
+  },
+  "fit_gp_test_gp": {
+   "d_struct": 1.037,
+   "d_amp": -0.0228,
+   "d_pos": -0.0969
+  },
+  "fit_gp_test_r2": {
+   "d_struct": 0.191,
+   "d_amp": -0.0228,
+   "d_pos": -0.0969
+  },
+  "random_direction": {
+   "d_struct": 0.0571
+  }
+ },
+ "elapsed_s": 249.9
+}

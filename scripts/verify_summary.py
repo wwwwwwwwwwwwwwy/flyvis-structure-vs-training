@@ -268,6 +268,24 @@ if d15d:
     print('%s  %-52s %-12s got %.3f' % ('PASS' if better else 'FAIL',
           't15d beats v2 cross_shuffle', '>0.271', cb['d_struct']))
 
+# ---------- 16. t16 跨扰动类型 ----------
+d16 = load('flyvis_t16_cross_perturbation.json')
+if d16:
+    c = d16['cases']
+    check('t16 r2->r2', 0.499, c['fit_r2_test_r2']['d_struct'], 1e-3)
+    check('t16 r2->gp', 0.566, c['fit_r2_test_gp']['d_struct'], 1e-3)
+    check('t16 gp->gp', 1.037, c['fit_gp_test_gp']['d_struct'], 1e-3)
+    check('t16 gp->r2', 0.191, c['fit_gp_test_r2']['d_struct'], 1e-3)
+    check('t16 random', 0.057, c['random_direction']['d_struct'], 1e-3)
+    fwd = c['fit_r2_test_gp']['d_struct'] >= 0.5
+    rev = c['fit_gp_test_r2']['d_struct'] >= 0.5
+    (PASS if (fwd and not rev) else FAIL).append(('t16 asymmetric transfer', None, None, fwd and not rev))
+    print('%s  %-52s %-12s r2->gp %.3f (%s)  gp->r2 %.3f (%s)'
+          % ('PASS' if (fwd and not rev) else 'FAIL',
+             't16 asymmetric: r2->gp passes, gp->r2 does not', 'asym',
+             c['fit_r2_test_gp']['d_struct'], 'pass' if fwd else 'fail',
+             c['fit_gp_test_r2']['d_struct'], 'pass' if rev else 'fail'))
+
 # ---------- 汇总 ----------
 print('\n%d passed, %d failed' % (len(PASS), len(FAIL)))
 if FAIL:
