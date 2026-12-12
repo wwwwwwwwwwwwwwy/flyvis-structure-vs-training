@@ -1,0 +1,99 @@
+{
+  "ensemble": "flow/0000",
+  "n_known_types": 32,
+  "rows": [
+    {
+      "model": 0,
+      "trained": 0.8125,
+      "trained_bal": 0.8174603174603174,
+      "random": 0.0625,
+      "random_bal": 0.5555555555555556,
+      "shuffled": 0.0625,
+      "shuffled_bal": 0.5555555555555556
+    },
+    {
+      "model": 1,
+      "trained": 0.8125,
+      "trained_bal": 0.8174603174603174,
+      "random": 0.59375,
+      "random_bal": 0.5833333333333333,
+      "shuffled": 0.0625,
+      "shuffled_bal": 0.5555555555555556
+    },
+    {
+      "model": 2,
+      "trained": 0.75,
+      "trained_bal": 0.746031746031746,
+      "random": 0.0625,
+      "random_bal": 0.5555555555555556,
+      "shuffled": 0.46875,
+      "shuffled_bal": 0.48809523809523814
+    },
+    {
+      "model": 3,
+      "trained": 0.78125,
+      "trained_bal": 0.7658730158730158,
+      "random": 0.0625,
+      "random_bal": 0.5555555555555556,
+      "shuffled": 0.0625,
+      "shuffled_bal": 0.5555555555555556
+    },
+    {
+      "model": 4,
+      "trained": 0.625,
+      "trained_bal": 0.6190476190476191,
+      "random": 0.5625,
+      "random_bal": 0.5555555555555556,
+      "shuffled": 0.0625,
+      "shuffled_bal": 0.5555555555555556
+    }
+  ],
+  "graph_random_accs": [
+    0.59375,
+    0.625,
+    0.625,
+    0.5625,
+    0.53125
+  ],
+  "table": {
+    "trained": {
+      "mean": 0.75625,
+      "std": 0.07781187248742957,
+      "n": 5
+    },
+    "random": {
+      "mean": 0.26875,
+      "std": 0.28263547636487535,
+      "n": 5
+    },
+    "shuffled": {
+      "mean": 0.14375,
+      "std": 0.1816805231718579,
+      "n": 5
+    },
+    "graph_random": {
+      "mean": 0.5875,
+      "std": 0.040745015032516554,
+      "n": 5
+    }
+  },
+  "balanced": {
+    "trained": {
+      "mean": 0.7531746031746032,
+      "std": 0.08134436687114802
+    },
+    "random": {
+      "mean": 0.5611111111111111,
+      "std": 0.012422599874998788
+    },
+    "shuffled": {
+      "mean": 0.5420634920634921,
+      "std": 0.030169171124997157
+    },
+    "graph_random": {
+      "mean": 0.5666666666666667,
+      "std": 0.048714257268012436
+    }
+  },
+  "note": "graph_random uses untrained random weights; trained weights not transferable (3693 vs 3442 params)"
+}

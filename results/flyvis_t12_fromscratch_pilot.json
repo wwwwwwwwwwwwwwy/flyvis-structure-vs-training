@@ -1,0 +1,217 @@
+{
+ "mode": "pilot",
+ "steps": 120,
+ "lrs": [
+  2e-05,
+  0.0002,
+  0.001
+ ],
+ "n_eval": 32,
+ "frame_count": 10,
+ "task": "moving bar left/right, T4 spatial-mean features",
+ "init": "random (no pretrained checkpoint loaded)",
+ "rows": [
+  {
+   "tag": "real_lr2e-05",
+   "steps": 120,
+   "lr_net": 2e-05,
+   "lr_head": 0.002,
+   "curve": [
+    {
+     "step": 0,
+     "eval_acc": 0.4375,
+     "eval_loss": 0.8324617743492126,
+     "sec": 0.0
+    },
+    {
+     "step": 40,
+     "eval_acc": 0.5,
+     "eval_loss": 1.0954493284225464,
+     "train_loss": 7.87153,
+     "sec": 44.5
+    },
+    {
+     "step": 80,
+     "eval_acc": 0.5,
+     "eval_loss": 2.249530792236328,
+     "train_loss": 3.55755,
+     "sec": 87.2
+    },
+    {
+     "step": 120,
+     "eval_acc": 0.5,
+     "eval_loss": 9.594839096069336,
+     "train_loss": 2.34044,
+     "sec": 129.0
+    }
+   ],
+   "final_acc": 0.5,
+   "best_acc": 0.5,
+   "body_grad_norms_step1": {
+    "nodes_bias": 4258.974609375,
+    "nodes_time_const": 0.11329106241464615,
+    "edges_syn_strength": 179165.96875
+   },
+   "body_grads_present": true,
+   "trained_tensors": [
+    "nodes_bias",
+    "nodes_time_const",
+    "edges_syn_strength"
+   ],
+   "fixed_tensors": [
+    "edges_sign",
+    "edges_syn_count"
+   ],
+   "net_drift_max_abs": {
+    "nodes_bias": 0.00023090839385986328,
+    "nodes_time_const": 0.0016142167150974274,
+    "edges_sign": 0.0,
+    "edges_syn_count": 0.0,
+    "edges_syn_strength": 0.00023096229415386915
+   },
+   "structure_untouched": {
+    "edges_sign": true,
+    "edges_syn_count": true
+   },
+   "total_s": 129.0,
+   "s_per_step": 1.075,
+   "spec": "fib25-fib19_v2.2.json",
+   "structure_seed": "real_lr2e-05"
+  },
+  {
+   "tag": "real_lr2e-04",
+   "steps": 120,
+   "lr_net": 0.0002,
+   "lr_head": 0.002,
+   "curve": [
+    {
+     "step": 0,
+     "eval_acc": 0.4375,
+     "eval_loss": 0.8324617743492126,
+     "sec": 0.0
+    },
+    {
+     "step": 40,
+     "eval_acc": 0.5,
+     "eval_loss": 99.072509765625,
+     "train_loss": 16.80627,
+     "sec": 44.5
+    },
+    {
+     "step": 80,
+     "eval_acc": 0.5,
+     "eval_loss": 43.74872589111328,
+     "train_loss": 39.81653,
+     "sec": 90.0
+    },
+    {
+     "step": 120,
+     "eval_acc": 0.5,
+     "eval_loss": 6.768898963928223,
+     "train_loss": 38.47595,
+     "sec": 135.7
+    }
+   ],
+   "final_acc": 0.5,
+   "best_acc": 0.5,
+   "body_grad_norms_step1": {
+    "nodes_bias": 4258.974609375,
+    "nodes_time_const": 0.11329106241464615,
+    "edges_syn_strength": 179165.96875
+   },
+   "body_grads_present": true,
+   "trained_tensors": [
+    "nodes_bias",
+    "nodes_time_const",
+    "edges_syn_strength"
+   ],
+   "fixed_tensors": [
+    "edges_sign",
+    "edges_syn_count"
+   ],
+   "net_drift_max_abs": {
+    "nodes_bias": 0.0041887760162353516,
+    "nodes_time_const": 0.013105813413858414,
+    "edges_sign": 0.0,
+    "edges_syn_count": 0.0,
+    "edges_syn_strength": 0.00426152627915144
+   },
+   "structure_untouched": {
+    "edges_sign": true,
+    "edges_syn_count": true
+   },
+   "total_s": 135.7,
+   "s_per_step": 1.131,
+   "spec": "fib25-fib19_v2.2.json",
+   "structure_seed": "real_lr2e-04"
+  },
+  {
+   "tag": "real_lr1e-03",
+   "steps": 120,
+   "lr_net": 0.001,
+   "lr_head": 0.002,
+   "curve": [
+    {
+     "step": 0,
+     "eval_acc": 0.4375,
+     "eval_loss": 0.8324617743492126,
+     "sec": 0.0
+    },
+    {
+     "step": 40,
+     "eval_acc": 0.5,
+     "eval_loss": 65.85601806640625,
+     "train_loss": 104.4165,
+     "sec": 43.1
+    },
+    {
+     "step": 80,
+     "eval_acc": 0.5,
+     "eval_loss": 78.33001708984375,
+     "train_loss": 27.87671,
+     "sec": 86.6
+    },
+    {
+     "step": 120,
+     "eval_acc": 0.5,
+     "eval_loss": 99.80901336669922,
+     "train_loss": 105.62396,
+     "sec": 130.2
+    }
+   ],
+   "final_acc": 0.5,
+   "best_acc": 0.5,
+   "body_grad_norms_step1": {
+    "nodes_bias": 4258.974609375,
+    "nodes_time_const": 0.11329106241464615,
+    "edges_syn_strength": 179165.96875
+   },
+   "body_grads_present": true,
+   "trained_tensors": [
+    "nodes_bias",
+    "nodes_time_const",
+    "edges_syn_strength"
+   ],
+   "fixed_tensors": [
+    "edges_sign",
+    "edges_syn_count"
+   ],
+   "net_drift_max_abs": {
+    "nodes_bias": 0.020777106285095215,
+    "nodes_time_const": 0.036472201347351074,
+    "edges_sign": 0.0,
+    "edges_syn_count": 0.0,
+    "edges_syn_strength": 0.026688076555728912
+   },
+   "structure_untouched": {
+    "edges_sign": true,
+    "edges_syn_count": true
+   },
+   "total_s": 130.2,
+   "s_per_step": 1.085,
+   "spec": "fib25-fib19_v2.2.json",
+   "structure_seed": "real_lr1e-03"
+  }
+ ],
+ "elapsed_s": 488.1
+}

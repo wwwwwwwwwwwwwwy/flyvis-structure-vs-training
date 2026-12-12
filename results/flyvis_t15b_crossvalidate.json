@@ -1,0 +1,91 @@
+{
+ "algorithm": "NS-probe",
+ "pca_dim": 16,
+ "lambda": 0.01,
+ "n_models": 5,
+ "movies_per_half": 8,
+ "nuisances": {
+  "amplitude": 0.994337,
+  "position": 50
+ },
+ "cases": {
+  "same_shuffle_same_stim": {
+   "d_struct": {
+    "mean": 0.9126,
+    "per_model": [
+     1.28,
+     0.88,
+     0.947,
+     1.26,
+     0.196
+    ]
+   },
+   "d_amp": {
+    "mean": -0.0073
+   },
+   "d_pos": {
+    "mean": -0.0213
+   }
+  },
+  "cross_shuffle": {
+   "d_struct": {
+    "mean": 0.5818,
+    "per_model": [
+     0.99,
+     0.611,
+     0.39,
+     0.594,
+     0.325
+    ]
+   },
+   "d_amp": {
+    "mean": -0.0073
+   },
+   "d_pos": {
+    "mean": -0.0213
+   }
+  },
+  "cross_stim": {
+   "d_struct": {
+    "mean": 1.0296,
+    "per_model": [
+     1.411,
+     1.168,
+     0.808,
+     1.333,
+     0.428
+    ]
+   },
+   "d_amp": {
+    "mean": -0.0471
+   },
+   "d_pos": {
+    "mean": 0.4589
+   }
+  },
+  "cross_both": {
+   "d_struct": {
+    "mean": 1.3829,
+    "per_model": [
+     2.471,
+     1.467,
+     0.705,
+     1.211,
+     1.06
+    ]
+   },
+   "d_amp": {
+    "mean": -0.0471
+   },
+   "d_pos": {
+    "mean": 0.4589
+   }
+  },
+  "random_direction_cross_both": {
+   "d_struct": {
+    "mean": 0.0491
+   }
+  }
+ },
+ "elapsed_s": 242.4
+}

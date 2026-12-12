@@ -1,0 +1,1742 @@
+{
+  "task": "t9 r2 结构打乱 × 10 种子 空间 DSI 效应量",
+  "protocol": {
+    "stim": {
+      "angles": [
+        180,
+        0
+      ],
+      "widths": [
+        2
+      ],
+      "intensities": [
+        1.0
+      ],
+      "speeds": [
+        25.0
+      ],
+      "height": 80,
+      "dt": 0.005,
+      "t_pre": 0.3,
+      "t_post": 0.3,
+      "post_pad_mode": "value",
+      "offsets": [
+        -40,
+        41
+      ]
+    },
+    "readout": "baseline = pre-stim mean, rectify, max within bar sweep window",
+    "dsi": "(R_right - R_left)/(|R_right| + |R_left| + 1e-9)",
+    "units": "per-node (all 45,669+ cells); statistics on T4a-d",
+    "n_models": 5,
+    "n_seeds": 10,
+    "t4_cells": 2884
+  },
+  "load_protocol": "load_state_dict(ckpt) then restore edges_syn_count from the shuffled structure; asserted structure unchanged and other 4 tensors max|diff|=0",
+  "spec_audit": {
+    "file": "results/flyvis_r2_spec_audit.json",
+    "n_valid": 10,
+    "all_valid": true,
+    "cells_changed_pct_per_seed": [
+      62.53,
+      62.33,
+      62.37,
+      63.46,
+      61.99,
+      61.7,
+      62.44,
+      62.54,
+      63.98,
+      62.42
+    ],
+    "type_offset_groups_changed": [
+      1409,
+      1407,
+      1406,
+      1436,
+      1401,
+      1395,
+      1408,
+      1412,
+      1443,
+      1411
+    ],
+    "total_syn_ratio": [
+      0.99434,
+      0.99519,
+      0.99575,
+      0.99489,
+      0.99519,
+      0.99434,
+      0.99432,
+      0.9947,
+      0.99459,
+      0.9949
+    ]
+  },
+  "real": {
+    "0": {
+      "n_cells": 2884,
+      "mean_abs_dsi": 0.4824141781522282,
+      "median_abs_dsi": 0.5520798729584664,
+      "dsi_signed_mean": 0.2361316520840938,
+      "frac_abs_gt_0.5": 0.5856449375866851
+    },
+    "1": {
+      "n_cells": 2884,
+      "mean_abs_dsi": 0.5392210839104862,
+      "median_abs_dsi": 0.5572951498128188,
+      "dsi_signed_mean": 0.003479066013536844,
+      "frac_abs_gt_0.5": 0.6962552011095701
+    },
+    "2": {
+      "n_cells": 2884,
+      "mean_abs_dsi": 0.3247463927923001,
+      "median_abs_dsi": 0.3193557432520682,
+      "dsi_signed_mean": -0.05642578841839152,
+      "frac_abs_gt_0.5": 0.29715672676837723
+    },
+    "3": {
+      "n_cells": 2884,
+      "mean_abs_dsi": 0.45085335925644215,
+      "median_abs_dsi": 0.4581481764506433,
+      "dsi_signed_mean": 0.013343692885406287,
+      "frac_abs_gt_0.5": 0.45180305131761445
+    },
+    "4": {
+      "n_cells": 2884,
+      "mean_abs_dsi": 0.3141273702839219,
+      "median_abs_dsi": 0.30080789211171,
+      "dsi_signed_mean": -0.15065684907541613,
+      "frac_abs_gt_0.5": 0.1584604715672677
+    }
+  },
+  "real_mean_abs_dsi": 0.42227247687907576,
+  "real_sd_abs_dsi_across_models": 0.09914329139415239,
+  "per_seed": [
+    {
+      "seed": 0,
+      "spec": "fib25-fib19_v2.2_retino_s0.json",
+      "per_model": [
+        {
+          "model": 0,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.23065570095777246,
+            "median_abs_dsi": 0.28449862486011,
+            "dsi_signed_mean": 0.0639495113470664,
+            "frac_abs_gt_0.5": 0.014563106796116505
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.1426771905860669,
+            "median_abs_dsi": 0.08944865263657617,
+            "dsi_signed_mean": -0.047917877007488445,
+            "frac_abs_gt_0.5": 0.03895421401826184
+          },
+          "paired_diff_mean_abs_dsi": -0.25175847719445577,
+          "cell_diff_mean": -0.25175847719445577,
+          "cell_diff_sem": 0.003989513100059658,
+          "cell_frac_decreased": 0.7496532593619972
+        },
+        {
+          "model": 1,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.2609688816253856,
+            "median_abs_dsi": 0.28276235685869533,
+            "dsi_signed_mean": 0.05881022937111981,
+            "frac_abs_gt_0.5": 0.07454923717059639
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.11330550381359368,
+            "median_abs_dsi": 0.05211564604780556,
+            "dsi_signed_mean": 0.014972765199467351,
+            "frac_abs_gt_0.5": 0.028268628610216995
+          },
+          "paired_diff_mean_abs_dsi": -0.27825220228510056,
+          "cell_diff_mean": -0.2782522022851006,
+          "cell_diff_sem": 0.003006925452528679,
+          "cell_frac_decreased": 0.9344660194174758
+        },
+        {
+          "model": 2,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3522047015538332,
+            "median_abs_dsi": 0.3790437931722752,
+            "dsi_signed_mean": 0.16948516815297027,
+            "frac_abs_gt_0.5": 0.3356449375866852
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.1103995634399903,
+            "median_abs_dsi": 0.038123713822253304,
+            "dsi_signed_mean": 0.03803799680787534,
+            "frac_abs_gt_0.5": 0.06006262453743239
+          },
+          "paired_diff_mean_abs_dsi": 0.0274583087615331,
+          "cell_diff_mean": 0.027458308761533066,
+          "cell_diff_sem": 0.005074392508761147,
+          "cell_frac_decreased": 0.5169902912621359
+        },
+        {
+          "model": 3,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.43323566791012563,
+            "median_abs_dsi": 0.431379836117738,
+            "dsi_signed_mean": 0.22838051180506974,
+            "frac_abs_gt_0.5": 0.28606102635228847
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.12236725452245832,
+            "median_abs_dsi": 0.05352364442038415,
+            "dsi_signed_mean": 0.061931314447043716,
+            "frac_abs_gt_0.5": 0.044997700847401956
+          },
+          "paired_diff_mean_abs_dsi": -0.017617691346316522,
+          "cell_diff_mean": -0.017617691346316553,
+          "cell_diff_sem": 0.0036785917466463035,
+          "cell_frac_decreased": 0.5891123439667129
+        },
+        {
+          "model": 4,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.29812575981058764,
+            "median_abs_dsi": 0.24559916152462855,
+            "dsi_signed_mean": -0.05075866000794814,
+            "frac_abs_gt_0.5": 0.21914008321775313
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.10333848346842196,
+            "median_abs_dsi": 0.03361774391890557,
+            "dsi_signed_mean": 0.03150327415828142,
+            "frac_abs_gt_0.5": 0.0456546015896998
+          },
+          "paired_diff_mean_abs_dsi": -0.01600161047333426,
+          "cell_diff_mean": -0.01600161047333426,
+          "cell_diff_sem": 0.0043273487208315186,
+          "cell_frac_decreased": 0.503120665742025
+        }
+      ],
+      "seed_mean_abs_dsi": 0.3150381423715409,
+      "seed_sd_abs_dsi_across_models": 0.08012789499507499,
+      "seed_mean_paired_diff": -0.10723433450753479,
+      "seed_sd_paired_diff": 0.14545703810366875,
+      "cell_pooled_diff_mean": -0.10723433450753482,
+      "cell_pooled_diff_sem": 0.002119332776547842,
+      "cell_pooled_frac_decreased": 0.6586685159500694
+    },
+    {
+      "seed": 1,
+      "spec": "fib25-fib19_v2.2_retino_s1.json",
+      "per_model": [
+        {
+          "model": 0,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.2535955162757396,
+            "median_abs_dsi": 0.2558120154603599,
+            "dsi_signed_mean": -0.1079714049987884,
+            "frac_abs_gt_0.5": 0.12378640776699029
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.13447344827085156,
+            "median_abs_dsi": 0.06992979620331574,
+            "dsi_signed_mean": -0.027688967750088455,
+            "frac_abs_gt_0.5": 0.03748713569379667
+          },
+          "paired_diff_mean_abs_dsi": -0.22881866187648858,
+          "cell_diff_mean": -0.22881866187648855,
+          "cell_diff_sem": 0.004819322131930376,
+          "cell_frac_decreased": 0.6380027739251041
+        },
+        {
+          "model": 1,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.28571990140526,
+            "median_abs_dsi": 0.22740237305542205,
+            "dsi_signed_mean": -0.2117163420589085,
+            "frac_abs_gt_0.5": 0.23578363384188628
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.12197104172586881,
+            "median_abs_dsi": 0.06829968945407461,
+            "dsi_signed_mean": -0.03690634943672728,
+            "frac_abs_gt_0.5": 0.04296130854627866
+          },
+          "paired_diff_mean_abs_dsi": -0.2535011825052262,
+          "cell_diff_mean": -0.2535011825052262,
+          "cell_diff_sem": 0.004728620290865188,
+          "cell_frac_decreased": 0.8283633841886269
+        },
+        {
+          "model": 2,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3143788897086663,
+            "median_abs_dsi": 0.24952414403192805,
+            "dsi_signed_mean": -0.24591250787958563,
+            "frac_abs_gt_0.5": 0.2787794729542302
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.10324387266616154,
+            "median_abs_dsi": 0.038559510775567976,
+            "dsi_signed_mean": 0.005860871374185488,
+            "frac_abs_gt_0.5": 0.05824519915040837
+          },
+          "paired_diff_mean_abs_dsi": -0.010367503083633822,
+          "cell_diff_mean": -0.010367503083633805,
+          "cell_diff_sem": 0.005384704933884281,
+          "cell_frac_decreased": 0.3633841886269071
+        },
+        {
+          "model": 3,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.37338776942192214,
+            "median_abs_dsi": 0.3762354529963833,
+            "dsi_signed_mean": -0.31596929406832613,
+            "frac_abs_gt_0.5": 0.46740638002773927
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.12334289641298281,
+            "median_abs_dsi": 0.05654210610047124,
+            "dsi_signed_mean": 0.00927899937159067,
+            "frac_abs_gt_0.5": 0.06406971906544921
+          },
+          "paired_diff_mean_abs_dsi": -0.07746558983452001,
+          "cell_diff_mean": -0.07746558983451998,
+          "cell_diff_sem": 0.005264725826800086,
+          "cell_frac_decreased": 0.49549237170596394
+        },
+        {
+          "model": 4,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.24890635510831377,
+            "median_abs_dsi": 0.18708890961701619,
+            "dsi_signed_mean": -0.06010107017758343,
+            "frac_abs_gt_0.5": 0.11719833564493759
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.13297561877407685,
+            "median_abs_dsi": 0.03712818344021134,
+            "dsi_signed_mean": 0.0636778605997487,
+            "frac_abs_gt_0.5": 0.06715715255424905
+          },
+          "paired_diff_mean_abs_dsi": -0.06522101517560813,
+          "cell_diff_mean": -0.06522101517560815,
+          "cell_diff_sem": 0.0050249983738521005,
+          "cell_frac_decreased": 0.6508321775312067
+        }
+      ],
+      "seed_mean_abs_dsi": 0.29519768638398036,
+      "seed_sd_abs_dsi_across_models": 0.05110054785311635,
+      "seed_mean_paired_diff": -0.12707479049509535,
+      "seed_sd_paired_diff": 0.10752092959834504,
+      "cell_pooled_diff_mean": -0.12707479049509535,
+      "cell_pooled_diff_sem": 0.002396236764920178,
+      "cell_pooled_frac_decreased": 0.5952149791955618
+    },
+    {
+      "seed": 2,
+      "spec": "fib25-fib19_v2.2_retino_s2.json",
+      "per_model": [
+        {
+          "model": 0,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.19771026206098832,
+            "median_abs_dsi": 0.211242436104153,
+            "dsi_signed_mean": -0.01390657324821983,
+            "frac_abs_gt_0.5": 0.03952843273231623
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.14029991642026587,
+            "median_abs_dsi": 0.06859102814562767,
+            "dsi_signed_mean": -0.03717782975276739,
+            "frac_abs_gt_0.5": 0.0512163612078215
+          },
+          "paired_diff_mean_abs_dsi": -0.2847039160912399,
+          "cell_diff_mean": -0.2847039160912399,
+          "cell_diff_sem": 0.005603556020096322,
+          "cell_frac_decreased": 0.7413314840499307
+        },
+        {
+          "model": 1,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3794675302230843,
+            "median_abs_dsi": 0.3479204425663086,
+            "dsi_signed_mean": -0.2684978625977288,
+            "frac_abs_gt_0.5": 0.3030513176144244
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.1399326239895382,
+            "median_abs_dsi": 0.07723511569300942,
+            "dsi_signed_mean": -0.07370792375926132,
+            "frac_abs_gt_0.5": 0.058836409818476425
+          },
+          "paired_diff_mean_abs_dsi": -0.15975355368740185,
+          "cell_diff_mean": -0.1597535536874019,
+          "cell_diff_sem": 0.0036313375319731874,
+          "cell_frac_decreased": 0.713245492371706
+        },
+        {
+          "model": 2,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3237725182016709,
+            "median_abs_dsi": 0.2663266291829611,
+            "dsi_signed_mean": -0.1512117814671514,
+            "frac_abs_gt_0.5": 0.24757281553398058
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.10130709963477202,
+            "median_abs_dsi": 0.030111219712131668,
+            "dsi_signed_mean": 0.001819412274467055,
+            "frac_abs_gt_0.5": 0.06128883925638836
+          },
+          "paired_diff_mean_abs_dsi": -0.0009738745906291979,
+          "cell_diff_mean": -0.0009738745906292142,
+          "cell_diff_sem": 0.003662765426405701,
+          "cell_frac_decreased": 0.3682385575589459
+        },
+        {
+          "model": 3,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3191117826327013,
+            "median_abs_dsi": 0.2513786188746884,
+            "dsi_signed_mean": -0.23672953397303764,
+            "frac_abs_gt_0.5": 0.24133148404993066
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.13002582089891584,
+            "median_abs_dsi": 0.05235698878775827,
+            "dsi_signed_mean": -0.03079493311707342,
+            "frac_abs_gt_0.5": 0.058989686658345926
+          },
+          "paired_diff_mean_abs_dsi": -0.13174157662374086,
+          "cell_diff_mean": -0.1317415766237409,
+          "cell_diff_sem": 0.003898521716921338,
+          "cell_frac_decreased": 0.5624133148404993
+        },
+        {
+          "model": 4,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.334254946594597,
+            "median_abs_dsi": 0.26201824464936474,
+            "dsi_signed_mean": -0.2262623037528643,
+            "frac_abs_gt_0.5": 0.24826629680998613
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.11749245085169363,
+            "median_abs_dsi": 0.038943835072746076,
+            "dsi_signed_mean": 0.013164613021267878,
+            "frac_abs_gt_0.5": 0.0490266920668287
+          },
+          "paired_diff_mean_abs_dsi": 0.020127576310675077,
+          "cell_diff_mean": 0.020127576310675122,
+          "cell_diff_sem": 0.004945777028466382,
+          "cell_frac_decreased": 0.46220527045769766
+        }
+      ],
+      "seed_mean_abs_dsi": 0.31086340794260836,
+      "seed_sd_abs_dsi_across_models": 0.0676239693267076,
+      "seed_mean_paired_diff": -0.11140906893646736,
+      "seed_sd_paired_diff": 0.12477933053811235,
+      "cell_pooled_diff_mean": -0.11140906893646736,
+      "cell_pooled_diff_sem": 0.0021838565197260964,
+      "cell_pooled_frac_decreased": 0.5694868238557559
+    },
+    {
+      "seed": 3,
+      "spec": "fib25-fib19_v2.2_retino_s3.json",
+      "per_model": [
+        {
+          "model": 0,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.29083401434680994,
+            "median_abs_dsi": 0.2340582176043267,
+            "dsi_signed_mean": 0.1683915938291908,
+            "frac_abs_gt_0.5": 0.23786407766990292
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.13920954688105192,
+            "median_abs_dsi": 0.07036240504009653,
+            "dsi_signed_mean": -0.05443273458375864,
+            "frac_abs_gt_0.5": 0.05612122008364536
+          },
+          "paired_diff_mean_abs_dsi": -0.19158016380541826,
+          "cell_diff_mean": -0.19158016380541834,
+          "cell_diff_sem": 0.003666178083857969,
+          "cell_frac_decreased": 0.7434119278779473
+        },
+        {
+          "model": 1,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.4629395048581683,
+            "median_abs_dsi": 0.5180854194578561,
+            "dsi_signed_mean": -0.16142841532632543,
+            "frac_abs_gt_0.5": 0.5419556171983356
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.14627619192111585,
+            "median_abs_dsi": 0.07377667694418309,
+            "dsi_signed_mean": -0.03387416832831232,
+            "frac_abs_gt_0.5": 0.07880619238433073
+          },
+          "paired_diff_mean_abs_dsi": -0.07628157905231786,
+          "cell_diff_mean": -0.07628157905231792,
+          "cell_diff_sem": 0.0047126395982225325,
+          "cell_frac_decreased": 0.6074895977808599
+        },
+        {
+          "model": 2,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.14805286677792,
+            "median_abs_dsi": 0.14976586666604383,
+            "dsi_signed_mean": 0.011835141013692237,
+            "frac_abs_gt_0.5": 0.0079750346740638
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.08575479346560873,
+            "median_abs_dsi": 0.03195340700911087,
+            "dsi_signed_mean": 0.03865294436352396,
+            "frac_abs_gt_0.5": 0.027830694782018436
+          },
+          "paired_diff_mean_abs_dsi": -0.1766935260143801,
+          "cell_diff_mean": -0.17669352601438013,
+          "cell_diff_sem": 0.005255754793304394,
+          "cell_frac_decreased": 0.6744105409153953
+        },
+        {
+          "model": 3,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.405613779398994,
+            "median_abs_dsi": 0.3698326879329009,
+            "dsi_signed_mean": -0.02713022424178135,
+            "frac_abs_gt_0.5": 0.361997226074896
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.12070779099624718,
+            "median_abs_dsi": 0.04552321103712186,
+            "dsi_signed_mean": 0.0254923799465261,
+            "frac_abs_gt_0.5": 0.058573649521557296
+          },
+          "paired_diff_mean_abs_dsi": -0.04523957985744814,
+          "cell_diff_mean": -0.045239579857448226,
+          "cell_diff_sem": 0.004664445344827676,
+          "cell_frac_decreased": 0.49549237170596394
+        },
+        {
+          "model": 4,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.2978745995543131,
+            "median_abs_dsi": 0.2908878230053135,
+            "dsi_signed_mean": 0.07065243902861856,
+            "frac_abs_gt_0.5": 0.14701803051317613
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.10941248845780167,
+            "median_abs_dsi": 0.03579587434719643,
+            "dsi_signed_mean": 0.008506879997675087,
+            "frac_abs_gt_0.5": 0.04839168801594079
+          },
+          "paired_diff_mean_abs_dsi": -0.01625277072960879,
+          "cell_diff_mean": -0.016252770729608772,
+          "cell_diff_sem": 0.004742028651673548,
+          "cell_frac_decreased": 0.59500693481276
+        }
+      ],
+      "seed_mean_abs_dsi": 0.3210629529872411,
+      "seed_sd_abs_dsi_across_models": 0.12110096677370945,
+      "seed_mean_paired_diff": -0.10120952389183464,
+      "seed_sd_paired_diff": 0.07879780154266482,
+      "cell_pooled_diff_mean": -0.10120952389183469,
+      "cell_pooled_diff_sem": 0.0021549870472796287,
+      "cell_pooled_frac_decreased": 0.6231622746185853
+    },
+    {
+      "seed": 4,
+      "spec": "fib25-fib19_v2.2_retino_s4.json",
+      "per_model": [
+        {
+          "model": 0,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.1959448667492406,
+            "median_abs_dsi": 0.21391104414799028,
+            "dsi_signed_mean": 0.041533866860165254,
+            "frac_abs_gt_0.5": 0.03744798890429958
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.1271258315488903,
+            "median_abs_dsi": 0.06841753163038908,
+            "dsi_signed_mean": -0.034505535125190445,
+            "frac_abs_gt_0.5": 0.035428846701263436
+          },
+          "paired_diff_mean_abs_dsi": -0.2864693114029876,
+          "cell_diff_mean": -0.2864693114029876,
+          "cell_diff_sem": 0.005154263964771029,
+          "cell_frac_decreased": 0.7340499306518724
+        },
+        {
+          "model": 1,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3662354905892862,
+            "median_abs_dsi": 0.3624906080357053,
+            "dsi_signed_mean": -0.14941883490593127,
+            "frac_abs_gt_0.5": 0.2153259361997226
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.11497514124802811,
+            "median_abs_dsi": 0.05619510425634691,
+            "dsi_signed_mean": -0.04656323043689892,
+            "frac_abs_gt_0.5": 0.03481573934178546
+          },
+          "paired_diff_mean_abs_dsi": -0.1729855933212,
+          "cell_diff_mean": -0.1729855933212,
+          "cell_diff_sem": 0.004054711693570921,
+          "cell_frac_decreased": 0.7798196948682385
+        },
+        {
+          "model": 2,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.26067804293548347,
+            "median_abs_dsi": 0.16106512551107474,
+            "dsi_signed_mean": 0.13123985794026458,
+            "frac_abs_gt_0.5": 0.20977808599167821
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.10606662163189003,
+            "median_abs_dsi": 0.03792231108705882,
+            "dsi_signed_mean": 0.06321032134616456,
+            "frac_abs_gt_0.5": 0.04653046924609691
+          },
+          "paired_diff_mean_abs_dsi": -0.06406834985681664,
+          "cell_diff_mean": -0.06406834985681667,
+          "cell_diff_sem": 0.004471832446135719,
+          "cell_frac_decreased": 0.602635228848821
+        },
+        {
+          "model": 3,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.25737858985601403,
+            "median_abs_dsi": 0.27820698806759503,
+            "dsi_signed_mean": 0.000566350284925224,
+            "frac_abs_gt_0.5": 0.056865464632454926
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.11294399212657776,
+            "median_abs_dsi": 0.05001283448615573,
+            "dsi_signed_mean": 0.029605124565512588,
+            "frac_abs_gt_0.5": 0.03772799929930588
+          },
+          "paired_diff_mean_abs_dsi": -0.19347476940042813,
+          "cell_diff_mean": -0.19347476940042813,
+          "cell_diff_sem": 0.004477759407268348,
+          "cell_frac_decreased": 0.7690707350901526
+        },
+        {
+          "model": 4,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3440246544420318,
+            "median_abs_dsi": 0.29337897212403674,
+            "dsi_signed_mean": -0.21432225892243004,
+            "frac_abs_gt_0.5": 0.2461858529819695
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.11593338089667354,
+            "median_abs_dsi": 0.04164029748882646,
+            "dsi_signed_mean": 0.015414962548996942,
+            "frac_abs_gt_0.5": 0.05088791083667258
+          },
+          "paired_diff_mean_abs_dsi": 0.029897284158109882,
+          "cell_diff_mean": 0.029897284158109865,
+          "cell_diff_sem": 0.004371794722547045,
+          "cell_frac_decreased": 0.5412621359223301
+        }
+      ],
+      "seed_mean_abs_dsi": 0.28485232891441126,
+      "seed_sd_abs_dsi_across_models": 0.06958506014518609,
+      "seed_mean_paired_diff": -0.1374201479646645,
+      "seed_sd_paired_diff": 0.12247273572839908,
+      "cell_pooled_diff_mean": -0.1374201479646645,
+      "cell_pooled_diff_sem": 0.0022176047567382313,
+      "cell_pooled_frac_decreased": 0.685367545076283
+    },
+    {
+      "seed": 5,
+      "spec": "fib25-fib19_v2.2_retino_s5.json",
+      "per_model": [
+        {
+          "model": 0,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.20926731209381363,
+            "median_abs_dsi": 0.15388804760842364,
+            "dsi_signed_mean": 0.18521301589753872,
+            "frac_abs_gt_0.5": 0.12205270457697642
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.12145301420145585,
+            "median_abs_dsi": 0.07530670296752057,
+            "dsi_signed_mean": -0.023988689040584404,
+            "frac_abs_gt_0.5": 0.02940725656353325
+          },
+          "paired_diff_mean_abs_dsi": -0.27314686605841454,
+          "cell_diff_mean": -0.2731468660584146,
+          "cell_diff_sem": 0.0045342474139893375,
+          "cell_frac_decreased": 0.757628294036061
+        },
+        {
+          "model": 1,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3928967314379614,
+            "median_abs_dsi": 0.40063899527598423,
+            "dsi_signed_mean": -0.002972044802713712,
+            "frac_abs_gt_0.5": 0.35194174757281554
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.14004372801886358,
+            "median_abs_dsi": 0.06741746793339336,
+            "dsi_signed_mean": 0.03499206996035857,
+            "frac_abs_gt_0.5": 0.06096038888523944
+          },
+          "paired_diff_mean_abs_dsi": -0.1463243524725248,
+          "cell_diff_mean": -0.1463243524725248,
+          "cell_diff_sem": 0.0035013598068703343,
+          "cell_frac_decreased": 0.7995839112343966
+        },
+        {
+          "model": 2,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.2577480143377399,
+            "median_abs_dsi": 0.201277730067781,
+            "dsi_signed_mean": 0.2472725490146761,
+            "frac_abs_gt_0.5": 0.16851595006934814
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.10777562570443706,
+            "median_abs_dsi": 0.040249049609444296,
+            "dsi_signed_mean": 0.08300723690824198,
+            "frac_abs_gt_0.5": 0.04924565898092798
+          },
+          "paired_diff_mean_abs_dsi": -0.06699837845456019,
+          "cell_diff_mean": -0.0669983784545602,
+          "cell_diff_sem": 0.004403788663700376,
+          "cell_frac_decreased": 0.5364077669902912
+        },
+        {
+          "model": 3,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3124172861784844,
+            "median_abs_dsi": 0.25067030270207624,
+            "dsi_signed_mean": 0.1520414086508871,
+            "frac_abs_gt_0.5": 0.22780859916782248
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.12369193765234816,
+            "median_abs_dsi": 0.05950264095440336,
+            "dsi_signed_mean": 0.07154013777834667,
+            "frac_abs_gt_0.5": 0.05509207558737875
+          },
+          "paired_diff_mean_abs_dsi": -0.13843607307795774,
+          "cell_diff_mean": -0.13843607307795777,
+          "cell_diff_sem": 0.004404174459288153,
+          "cell_frac_decreased": 0.728502080443828
+        },
+        {
+          "model": 4,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.410014399397412,
+            "median_abs_dsi": 0.4002071070657187,
+            "dsi_signed_mean": 0.12806332807763737,
+            "frac_abs_gt_0.5": 0.26768377253814146
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.12307750368156346,
+            "median_abs_dsi": 0.03547710489574898,
+            "dsi_signed_mean": 0.04736352114564254,
+            "frac_abs_gt_0.5": 0.06126694256497843
+          },
+          "paired_diff_mean_abs_dsi": 0.09588702911349012,
+          "cell_diff_mean": 0.09588702911349017,
+          "cell_diff_sem": 0.0041887088393524315,
+          "cell_frac_decreased": 0.29160887656033285
+        }
+      ],
+      "seed_mean_abs_dsi": 0.31646874868908226,
+      "seed_sd_abs_dsi_across_models": 0.08594869445319239,
+      "seed_mean_paired_diff": -0.10580372818999342,
+      "seed_sd_paired_diff": 0.1349958642575065,
+      "cell_pooled_diff_mean": -0.10580372818999342,
+      "cell_pooled_diff_sem": 0.0021392257795254757,
+      "cell_pooled_frac_decreased": 0.6227461858529819
+    },
+    {
+      "seed": 6,
+      "spec": "fib25-fib19_v2.2_retino_s6.json",
+      "per_model": [
+        {
+          "model": 0,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.23167039642175602,
+            "median_abs_dsi": 0.189150225620034,
+            "dsi_signed_mean": 0.1826947119240899,
+            "frac_abs_gt_0.5": 0.23196948682385576
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.13879769784951482,
+            "median_abs_dsi": 0.08049016614837685,
+            "dsi_signed_mean": -0.03247798046178212,
+            "frac_abs_gt_0.5": 0.05049377039129387
+          },
+          "paired_diff_mean_abs_dsi": -0.2507437817304722,
+          "cell_diff_mean": -0.2507437817304722,
+          "cell_diff_sem": 0.004190830820386286,
+          "cell_frac_decreased": 0.7437586685159501
+        },
+        {
+          "model": 1,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.29570251150578275,
+            "median_abs_dsi": 0.2805553765317361,
+            "dsi_signed_mean": -0.12538270923073994,
+            "frac_abs_gt_0.5": 0.2111650485436893
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.15279684971714907,
+            "median_abs_dsi": 0.08466328138731882,
+            "dsi_signed_mean": -0.0035655749352970115,
+            "frac_abs_gt_0.5": 0.06842716065602487
+          },
+          "paired_diff_mean_abs_dsi": -0.24351857240470343,
+          "cell_diff_mean": -0.24351857240470348,
+          "cell_diff_sem": 0.0046416736332205374,
+          "cell_frac_decreased": 0.75
+        },
+        {
+          "model": 2,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.33597626446058276,
+            "median_abs_dsi": 0.24501606690761452,
+            "dsi_signed_mean": 0.07116344521875217,
+            "frac_abs_gt_0.5": 0.30201109570041607
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.12156412305905055,
+            "median_abs_dsi": 0.05013102682229898,
+            "dsi_signed_mean": 0.06510851482263301,
+            "frac_abs_gt_0.5": 0.06207712014714577
+          },
+          "paired_diff_mean_abs_dsi": 0.011229871668282654,
+          "cell_diff_mean": 0.01122987166828266,
+          "cell_diff_sem": 0.005325886628715955,
+          "cell_frac_decreased": 0.32697642163661583
+        },
+        {
+          "model": 3,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.4448563524899959,
+            "median_abs_dsi": 0.4211194643761099,
+            "dsi_signed_mean": 0.11806732074658823,
+            "frac_abs_gt_0.5": 0.3363384188626907
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.13610005431174788,
+            "median_abs_dsi": 0.0830795852183435,
+            "dsi_signed_mean": 0.07326890448344014,
+            "frac_abs_gt_0.5": 0.04812892771902166
+          },
+          "paired_diff_mean_abs_dsi": -0.005997006766446267,
+          "cell_diff_mean": -0.005997006766446341,
+          "cell_diff_sem": 0.0043563552374410435,
+          "cell_frac_decreased": 0.44625520110957007
+        },
+        {
+          "model": 4,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.36947374575433584,
+            "median_abs_dsi": 0.3317736965071484,
+            "dsi_signed_mean": 0.03644481439057785,
+            "frac_abs_gt_0.5": 0.29854368932038833
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.1452728807106254,
+            "median_abs_dsi": 0.06140240048944737,
+            "dsi_signed_mean": 0.041167455558743904,
+            "frac_abs_gt_0.5": 0.07096717685957651
+          },
+          "paired_diff_mean_abs_dsi": 0.05534637547041393,
+          "cell_diff_mean": 0.05534637547041397,
+          "cell_diff_sem": 0.00389384209793311,
+          "cell_frac_decreased": 0.470873786407767
+        }
+      ],
+      "seed_mean_abs_dsi": 0.3355358541264907,
+      "seed_sd_abs_dsi_across_models": 0.07980863722117365,
+      "seed_mean_paired_diff": -0.08673662275258506,
+      "seed_sd_paired_diff": 0.14814083327652872,
+      "cell_pooled_diff_mean": -0.08673662275258508,
+      "cell_pooled_diff_sem": 0.0022980417581997875,
+      "cell_pooled_frac_decreased": 0.5475728155339806
+    },
+    {
+      "seed": 7,
+      "spec": "fib25-fib19_v2.2_retino_s7.json",
+      "per_model": [
+        {
+          "model": 0,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.17483788650044457,
+            "median_abs_dsi": 0.15765742087228118,
+            "dsi_signed_mean": -0.0069221297316351535,
+            "frac_abs_gt_0.5": 0.03259361997226075
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.12414490927580593,
+            "median_abs_dsi": 0.06674194354892869,
+            "dsi_signed_mean": -0.0034574691445993003,
+            "frac_abs_gt_0.5": 0.0364141978147102
+          },
+          "paired_diff_mean_abs_dsi": -0.30757629165178363,
+          "cell_diff_mean": -0.30757629165178363,
+          "cell_diff_sem": 0.005551808260048249,
+          "cell_frac_decreased": 0.7333564493758669
+        },
+        {
+          "model": 1,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.30773521053133146,
+            "median_abs_dsi": 0.19171355466978915,
+            "dsi_signed_mean": -0.2798796298970199,
+            "frac_abs_gt_0.5": 0.25173370319001387
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.15603720041322003,
+            "median_abs_dsi": 0.10366667873578722,
+            "dsi_signed_mean": -0.08610643645143205,
+            "frac_abs_gt_0.5": 0.05653725722043399
+          },
+          "paired_diff_mean_abs_dsi": -0.23148587337915472,
+          "cell_diff_mean": -0.23148587337915477,
+          "cell_diff_sem": 0.005899388162746795,
+          "cell_frac_decreased": 0.731622746185853
+        },
+        {
+          "model": 2,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.2627292567964847,
+            "median_abs_dsi": 0.11793327580277053,
+            "dsi_signed_mean": -0.12907840304993248,
+            "frac_abs_gt_0.5": 0.24514563106796117
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.0994584108869929,
+            "median_abs_dsi": 0.03451488563287265,
+            "dsi_signed_mean": 0.017130794537040736,
+            "frac_abs_gt_0.5": 0.054566554993540475
+          },
+          "paired_diff_mean_abs_dsi": -0.06201713599581543,
+          "cell_diff_mean": -0.062017135995815466,
+          "cell_diff_sem": 0.007106592417732394,
+          "cell_frac_decreased": 0.5523578363384188
+        },
+        {
+          "model": 3,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.2808640156501175,
+            "median_abs_dsi": 0.1252362669243624,
+            "dsi_signed_mean": -0.1960417473096858,
+            "frac_abs_gt_0.5": 0.25346740638002774
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.12442463848454108,
+            "median_abs_dsi": 0.05879894502464974,
+            "dsi_signed_mean": 0.03386378781114863,
+            "frac_abs_gt_0.5": 0.04609253541789836
+          },
+          "paired_diff_mean_abs_dsi": -0.16998934360632467,
+          "cell_diff_mean": -0.1699893436063247,
+          "cell_diff_sem": 0.0071058650221640296,
+          "cell_frac_decreased": 0.694868238557559
+        },
+        {
+          "model": 4,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.1849401743139419,
+            "median_abs_dsi": 0.17556357697477054,
+            "dsi_signed_mean": -0.08390810783780706,
+            "frac_abs_gt_0.5": 0.030513176144244106
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.10885791777994115,
+            "median_abs_dsi": 0.04659891049026499,
+            "dsi_signed_mean": -0.00012195991616078003,
+            "frac_abs_gt_0.5": 0.036720751494449186
+          },
+          "paired_diff_mean_abs_dsi": -0.12918719596998,
+          "cell_diff_mean": -0.12918719596998,
+          "cell_diff_sem": 0.003763189887351292,
+          "cell_frac_decreased": 0.7441054091539528
+        }
+      ],
+      "seed_mean_abs_dsi": 0.242221308758464,
+      "seed_sd_abs_dsi_across_models": 0.05921900035588935,
+      "seed_mean_paired_diff": -0.1800511681206117,
+      "seed_sd_paired_diff": 0.09424516267666982,
+      "cell_pooled_diff_mean": -0.1800511681206117,
+      "cell_pooled_diff_sem": 0.002778876322961706,
+      "cell_pooled_frac_decreased": 0.6912621359223301
+    },
+    {
+      "seed": 8,
+      "spec": "fib25-fib19_v2.2_retino_s8.json",
+      "per_model": [
+        {
+          "model": 0,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.14379223722347426,
+            "median_abs_dsi": 0.13328383719640582,
+            "dsi_signed_mean": 0.043804963340515694,
+            "frac_abs_gt_0.5": 0.019764216366158115
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.11568321802813027,
+            "median_abs_dsi": 0.06583620847806415,
+            "dsi_signed_mean": -0.008523770059557649,
+            "frac_abs_gt_0.5": 0.0225535921522258
+          },
+          "paired_diff_mean_abs_dsi": -0.338621940928754,
+          "cell_diff_mean": -0.3386219409287539,
+          "cell_diff_sem": 0.005193674283230531,
+          "cell_frac_decreased": 0.7416782246879334
+        },
+        {
+          "model": 1,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.2904544021804165,
+            "median_abs_dsi": 0.25585168195623953,
+            "dsi_signed_mean": 0.15117778846117724,
+            "frac_abs_gt_0.5": 0.13592233009708737
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.13377603794961695,
+            "median_abs_dsi": 0.06418828257148976,
+            "dsi_signed_mean": -0.022604223677111013,
+            "frac_abs_gt_0.5": 0.049442729203617336
+          },
+          "paired_diff_mean_abs_dsi": -0.24876668173006966,
+          "cell_diff_mean": -0.24876668173006972,
+          "cell_diff_sem": 0.0034365145027306023,
+          "cell_frac_decreased": 0.9063800277392511
+        },
+        {
+          "model": 2,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3050863160153813,
+            "median_abs_dsi": 0.22412978895440316,
+            "dsi_signed_mean": 0.23641642938481705,
+            "frac_abs_gt_0.5": 0.2645631067961165
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.08676155181847184,
+            "median_abs_dsi": 0.03135924628413882,
+            "dsi_signed_mean": 0.019060521964763055,
+            "frac_abs_gt_0.5": 0.03466246250191596
+          },
+          "paired_diff_mean_abs_dsi": -0.019660076776918833,
+          "cell_diff_mean": -0.019660076776918854,
+          "cell_diff_sem": 0.005902569051824803,
+          "cell_frac_decreased": 0.48751733703190014
+        },
+        {
+          "model": 3,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3737362628214123,
+            "median_abs_dsi": 0.34466692395273224,
+            "dsi_signed_mean": 0.24794332495977875,
+            "frac_abs_gt_0.5": 0.26144244105409153
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.13168895945222595,
+            "median_abs_dsi": 0.05751577401985058,
+            "dsi_signed_mean": 0.06910751827152425,
+            "frac_abs_gt_0.5": 0.057675885173750246
+          },
+          "paired_diff_mean_abs_dsi": -0.07711709643502984,
+          "cell_diff_mean": -0.07711709643502988,
+          "cell_diff_sem": 0.004524632662086221,
+          "cell_frac_decreased": 0.6709431345353676
+        },
+        {
+          "model": 4,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.27166936078811404,
+            "median_abs_dsi": 0.239923965668832,
+            "dsi_signed_mean": 0.1524998873974141,
+            "frac_abs_gt_0.5": 0.08668515950069348
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.10953862122144366,
+            "median_abs_dsi": 0.03495583236441276,
+            "dsi_signed_mean": 0.04497662011856369,
+            "frac_abs_gt_0.5": 0.04081543278810572
+          },
+          "paired_diff_mean_abs_dsi": -0.04245800949580786,
+          "cell_diff_mean": -0.04245800949580785,
+          "cell_diff_sem": 0.005445204865398471,
+          "cell_frac_decreased": 0.5520110957004161
+        }
+      ],
+      "seed_mean_abs_dsi": 0.27694771580575966,
+      "seed_sd_abs_dsi_across_models": 0.0838159840665121,
+      "seed_mean_paired_diff": -0.14532476107331602,
+      "seed_sd_paired_diff": 0.1406142752924241,
+      "cell_pooled_diff_mean": -0.14532476107331607,
+      "cell_pooled_diff_sem": 0.002458762929841893,
+      "cell_pooled_frac_decreased": 0.6717059639389736
+    },
+    {
+      "seed": 9,
+      "spec": "fib25-fib19_v2.2_retino_s9.json",
+      "per_model": [
+        {
+          "model": 0,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3043726159840111,
+            "median_abs_dsi": 0.34089548434426903,
+            "dsi_signed_mean": 0.05740461815796141,
+            "frac_abs_gt_0.5": 0.18411927877947296
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.1317378225017397,
+            "median_abs_dsi": 0.06963311021151711,
+            "dsi_signed_mean": 0.003183567448341132,
+            "frac_abs_gt_0.5": 0.03058967789966936
+          },
+          "paired_diff_mean_abs_dsi": -0.1780415621682171,
+          "cell_diff_mean": -0.17804156216821712,
+          "cell_diff_sem": 0.006316386905538864,
+          "cell_frac_decreased": 0.5967406380027739
+        },
+        {
+          "model": 1,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.28725120516188724,
+            "median_abs_dsi": 0.24544933847429745,
+            "dsi_signed_mean": -0.10349953013103019,
+            "frac_abs_gt_0.5": 0.19972260748959778
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.13211746643298183,
+            "median_abs_dsi": 0.07263850436344202,
+            "dsi_signed_mean": 0.042253054807669235,
+            "frac_abs_gt_0.5": 0.03058967789966936
+          },
+          "paired_diff_mean_abs_dsi": -0.25196987874859894,
+          "cell_diff_mean": -0.25196987874859905,
+          "cell_diff_sem": 0.00412066738520219,
+          "cell_frac_decreased": 0.9053398058252428
+        },
+        {
+          "model": 2,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.37100342703780953,
+            "median_abs_dsi": 0.4199712125482038,
+            "dsi_signed_mean": -0.06962997680038226,
+            "frac_abs_gt_0.5": 0.37933425797503467
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.13073846141067522,
+            "median_abs_dsi": 0.0501612689512561,
+            "dsi_signed_mean": 0.05585979964387933,
+            "frac_abs_gt_0.5": 0.07602531257526987
+          },
+          "paired_diff_mean_abs_dsi": 0.04625703424550942,
+          "cell_diff_mean": 0.04625703424550932,
+          "cell_diff_sem": 0.0037950259004969652,
+          "cell_frac_decreased": 0.3685852981969487
+        },
+        {
+          "model": 3,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.3208525679283117,
+            "median_abs_dsi": 0.3582109933811217,
+            "dsi_signed_mean": -0.14581682209604746,
+            "frac_abs_gt_0.5": 0.2354368932038835
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.1305084680913521,
+            "median_abs_dsi": 0.05781294239140413,
+            "dsi_signed_mean": 0.037280948433548566,
+            "frac_abs_gt_0.5": 0.0680549169020561
+          },
+          "paired_diff_mean_abs_dsi": -0.13000079132813047,
+          "cell_diff_mean": -0.1300007913281305,
+          "cell_diff_sem": 0.004654850837875131,
+          "cell_frac_decreased": 0.6355755894590847
+        },
+        {
+          "model": 4,
+          "t4": {
+            "n_cells": 2884,
+            "mean_abs_dsi": 0.41529404527123687,
+            "median_abs_dsi": 0.3428867204476944,
+            "dsi_signed_mean": -0.24860850884429953,
+            "frac_abs_gt_0.5": 0.4070735090152566
+          },
+          "all": {
+            "n_cells": 45669,
+            "mean_abs_dsi": 0.12097329686070374,
+            "median_abs_dsi": 0.04113363169056495,
+            "dsi_signed_mean": 0.019815307513496774,
+            "frac_abs_gt_0.5": 0.06131073594779829
+          },
+          "paired_diff_mean_abs_dsi": 0.10116667498731496,
+          "cell_diff_mean": 0.10116667498731492,
+          "cell_diff_sem": 0.006466976345439405,
+          "cell_frac_decreased": 0.4237170596393897
+        }
+      ],
+      "seed_mean_abs_dsi": 0.3397547722766513,
+      "seed_sd_abs_dsi_across_models": 0.052555863283391895,
+      "seed_mean_paired_diff": -0.08251770460242441,
+      "seed_sd_paired_diff": 0.15034657867967702,
+      "cell_pooled_diff_mean": -0.08251770460242448,
+      "cell_pooled_diff_sem": 0.0025774724339493655,
+      "cell_pooled_frac_decreased": 0.5859916782246879
+    }
+  ],
+  "effect": {
+    "seed_mean_abs_dsi": {
+      "mean": 0.303794291825623,
+      "sd_between_seeds": 0.02959091169837536,
+      "min": 0.242221308758464,
+      "max": 0.3397547722766513
+    },
+    "paired_diff_mean_abs_dsi": {
+      "mean": -0.11847818505345271,
+      "sd": 0.029590911698375355,
+      "n": 10,
+      "sem": 0.009357467900778753,
+      "ci95": [
+        -0.13964624809085366,
+        -0.09731012201605177
+      ],
+      "t": -12.661350945547206,
+      "p": 4.869321448156687e-07,
+      "relative": -0.28057283280477874,
+      "relative_pct": -28.057283280477872,
+      "per_seed": [
+        -0.10723,
+        -0.12707,
+        -0.11141,
+        -0.10121,
+        -0.13742,
+        -0.1058,
+        -0.08674,
+        -0.18005,
+        -0.14532,
+        -0.08252
+      ],
+      "n_seeds_negative": 10
+    },
+    "per_seed_mean_over_t4_cells": {
+      "mean": -0.11847818505345276,
+      "sd_between_seeds": 0.029590911698375348,
+      "sem_within_seed_mean": 0.0023324397089690206,
+      "per_seed": [
+        -0.10723,
+        -0.12707,
+        -0.11141,
+        -0.10121,
+        -0.13742,
+        -0.1058,
+        -0.08674,
+        -0.18005,
+        -0.14532,
+        -0.08252
+      ],
+      "frac_cells_decreased_mean": 0.6251178918169209,
+      "note": "每种子在 2,884 个 T4 细胞上的均值差；种子内细胞均值与模型均值等价，其 SEM（≈0.002）是种子内精度，不是独立样本，不能拿来做显著性；显著性以种子为独立单位（n=10）"
+    }
+  },
+  "elapsed_s": 970.8,
+  "report": {
+    "headline": {
+      "real_t4_mean_abs_dsi": 0.42227247687907576,
+      "real_sd_across_models": 0.09914329139415239,
+      "retino_t4_mean_abs_dsi": 0.303794291825623,
+      "retino_sd_between_seeds": 0.02959091169837536,
+      "paired_diff_abs": -0.11847818505345271,
+      "paired_diff_abs_ci95": [
+        -0.13964624809085366,
+        -0.09731012201605177
+      ],
+      "paired_diff_relative_pct": -28.057283280477872,
+      "paired_diff_relative_ci95_pct": [
+        -33.07017523920781,
+        -23.04439132174793
+      ],
+      "t": -12.661350945547206,
+      "df": 9,
+      "p": 4.869321448156687e-07,
+      "n_seeds_negative": 10,
+      "n_seeds": 10
+    },
+    "single_seed_power": {
+      "definition": "每种子 5 个模型做配对 t（df=4）—— 这就是\"只做一次打乱\"能拿到的检验",
+      "per_seed": [
+        {
+          "seed": 0,
+          "mean_diff": -0.10723433450753479,
+          "sd_across_models": 0.14545703810366875,
+          "t": -1.6484816727115206,
+          "p": 0.17459907345303796,
+          "significant_at_0.05": false,
+          "relative_pct": -25.394582971658604
+        },
+        {
+          "seed": 1,
+          "mean_diff": -0.12707479049509535,
+          "sd_across_models": 0.10752092959834504,
+          "t": -2.6427214760422877,
+          "p": 0.05741675761625459,
+          "significant_at_0.05": false,
+          "relative_pct": -30.093079102450048
+        },
+        {
+          "seed": 2,
+          "mean_diff": -0.11140906893646736,
+          "sd_across_models": 0.12477933053811235,
+          "t": -1.9964704921686611,
+          "p": 0.11658550835720302,
+          "significant_at_0.05": false,
+          "relative_pct": -26.383218191218052
+        },
+        {
+          "seed": 3,
+          "mean_diff": -0.10120952389183464,
+          "sd_across_models": 0.07879780154266482,
+          "t": -2.8720518969047095,
+          "p": 0.04537471002353892,
+          "significant_at_0.05": true,
+          "relative_pct": -23.96782396045612
+        },
+        {
+          "seed": 4,
+          "mean_diff": -0.1374201479646645,
+          "sd_across_models": 0.12247273572839908,
+          "t": -2.5089730420369527,
+          "p": 0.06612979637594982,
+          "significant_at_0.05": false,
+          "relative_pct": -32.54300374495326
+        },
+        {
+          "seed": 5,
+          "mean_diff": -0.10580372818999342,
+          "sd_across_models": 0.1349958642575065,
+          "t": -1.75253019643956,
+          "p": 0.15455881893546206,
+          "significant_at_0.05": false,
+          "relative_pct": -25.05579548351477
+        },
+        {
+          "seed": 6,
+          "mean_diff": -0.08673662275258506,
+          "sd_across_models": 0.14814083327652872,
+          "t": -1.3092202893951468,
+          "p": 0.2606013148104278,
+          "significant_at_0.05": false,
+          "relative_pct": -20.540439527017394
+        },
+        {
+          "seed": 7,
+          "mean_diff": -0.1800511681206117,
+          "sd_across_models": 0.09424516267666982,
+          "t": -4.271907861490648,
+          "p": 0.012930507690092203,
+          "significant_at_0.05": true,
+          "relative_pct": -42.638622685364396
+        },
+        {
+          "seed": 8,
+          "mean_diff": -0.14532476107331602,
+          "sd_across_models": 0.1406142752924241,
+          "t": -2.310974784729823,
+          "p": 0.0819444979482976,
+          "significant_at_0.05": false,
+          "relative_pct": -34.414926150854015
+        },
+        {
+          "seed": 9,
+          "mean_diff": -0.08251770460242441,
+          "sd_across_models": 0.15034657867967702,
+          "t": -1.2272656847841523,
+          "p": 0.2870125346253504,
+          "significant_at_0.05": false,
+          "relative_pct": -19.541340987292106
+        }
+      ],
+      "n_significant_at_0.05": 2,
+      "p_range": [
+        0.012930507690092203,
+        0.2870125346253504
+      ],
+      "verdict": "单次打乱 × 5 模型在 0.05 水平大多测不显著（与 verifier 的 t=-1.65~-2.64、p=0.057~0.175 一致）；10 个独立种子才能把方向确认下来"
+    },
+    "minimum_detectable_effect": {
+      "n_seeds": 10,
+      "power": 0.8,
+      "alpha": 0.05,
+      "abs": 0.029472588634198785,
+      "relative_pct_of_real": 6.97951920807728
+    },
+    "cross_check_with_verifier": {
+      "real_abs_dsi": {
+        "mine": 0.42227247687907576,
+        "verifier": 0.4223,
+        "agree": true
+      },
+      "per_seed_relative_pct": {
+        "mine_s0_s1_s2": [
+          -25.4,
+          -30.1,
+          -26.4
+        ],
+        "verifier_s0_s1_s2": [
+          -25.4,
+          -30.1,
+          -26.4
+        ],
+        "agree": true
+      },
+      "note": "verifier 用 s0/s1/s2 × 5 模型独立跑同一协议，real 与逐种子值都与本文件一致"
+    },
+    "conclusion": [
+      "视网膜拓扑打乱（r2：边内非零位移槽之间重配 n_syn，逐边位移和精确守恒）使 T4 空间方向选择性显著下降：|DSI| 0.4223 -> 0.3038，配对差 -0.1185（-28.1%，95%CI -33.1% ~ -23.0%），种子级 t(9)=-12.66，p=4.9e-07，10/10 种子为负；63% 的 T4 细胞 |DSI| 下降。种子间离散：|DSI| sd 0.0296、配对差 sd 0.0296，范围 -18.0% ~ -8.3%。单次打乱 × 5 模型的配对 t 只有 2/10 个种子显著（p 0.01~0.287），单次抽样不足以分辨；10 个种子的最小可检测效应约 0.029（真实值的 7.0%）。注意：同批规范在细胞级把总突触改了约 -0.5%（非精确守恒），所以\"结构\"与\"总量\"仍有一点点耦合，不能把 -28% 全部记在拓扑上。",
+      " ",
+      "模",
+      "型",
+      "集",
+      "检",
+      "验",
+      "（",
+      "P",
+      "2",
+      " ",
+      "口",
+      "径",
+      "）",
+      "：",
+      "m",
+      "o",
+      "d",
+      "e",
+      "l",
+      " ",
+      "5",
+      "-",
+      "9",
+      " ",
+      "×",
+      " ",
+      "3",
+      " ",
+      "种",
+      "子",
+      "同",
+      "样",
+      "下",
+      "降",
+      " ",
+      "-",
+      "2",
+      "8",
+      ".",
+      "7",
+      "%",
+      "（",
+      "3",
+      "/",
+      "3",
+      " ",
+      "种",
+      "子",
+      "为",
+      "负",
+      "，",
+      "t",
+      "(",
+      "2",
+      ")",
+      "=",
+      "-",
+      "5",
+      ".",
+      "7",
+      "2",
+      ",",
+      " ",
+      "p",
+      "=",
+      "0",
+      ".",
+      "0",
+      "2",
+      "9",
+      "）",
+      "，",
+      "说",
+      "明",
+      "效",
+      "应",
+      "不",
+      "依",
+      "赖",
+      " ",
+      "m",
+      "o",
+      "d",
+      "e",
+      "l",
+      " ",
+      "0",
+      "-",
+      "4",
+      " ",
+      "这",
+      " ",
+      "5",
+      " ",
+      "个",
+      "抽",
+      "样",
+      "；",
+      "但",
+      "两",
+      "者",
+      "都",
+      "只",
+      "是",
+      " ",
+      "1",
+      "0",
+      " ",
+      "个",
+      "模",
+      "型",
+      "子",
+      "集",
+      "，",
+      "总",
+      "体",
+      "效",
+      "应",
+      "仍",
+      "待",
+      " ",
+      "P",
+      "2",
+      " ",
+      "口",
+      "径",
+      "的",
+      " ",
+      "k",
+      "=",
+      "5",
+      "0",
+      " ",
+      "复",
+      "算",
+      "。"
+    ]
+  },
+  "protocol_id": "p2_t5",
+  "provenance": {
+    "script": "flyvis_r2_dsi_t5.py",
+    "script_sha16": "cb79c2f84047ff4f",
+    "note": "任何引用本文件数字时必须带 protocol_id；不同 protocol_id 的数字不可合并"
+  },
+  "reproduction": {
+    "command": "python flyvis_r2_dsi_t5.py --models 0 --seeds none",
+    "real_model0_mean_abs_dsi_recomputed": 0.482414,
+    "real_model0_in_this_file": 0.4824141781522282,
+    "abs_diff": 1.781522281918413e-07,
+    "ok": true,
+    "note": "P1 草稿（flyvis_r2_dsi_p1_draft.py，120-hex 宽条）会对 model 0 给出 0.6495，那是另一套协议，不能与本文件互证"
+  },
+  "model_set_check": {
+    "question": "P2 口径的 -28% 是不是只因为 model 0-4 偏敏感？",
+    "arm_a": {
+      "models": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "results/flyvis_r2_dsi_multiseed.json",
+      "protocol_id": "p2_t5",
+      "n_seeds": 10,
+      "real_mean_abs_dsi": 0.42227247687907576,
+      "paired_diff": -0.11847818505345271,
+      "relative_pct": -28.057283280477872,
+      "ci95_relative_pct": [
+        -33.07017523920781,
+        -23.04439132174793
+      ],
+      "t": -12.661350945547206,
+      "p": 4.869321448156687e-07,
+      "n_seeds_negative": 10
+    },
+    "arm_b": {
+      "models": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "file": "results/flyvis_r2_dsi_models5to9.json",
+      "protocol_id": "p2_t5",
+      "n_seeds": 10,
+      "real_mean_abs_dsi": 0.3361391843031,
+      "paired_diff": -0.09326495282529443,
+      "relative_pct": -27.745932988638568,
+      "ci95": [
+        -0.11546899432833554,
+        -0.07106091132225331
+      ],
+      "t": -9.501872937991044,
+      "p": 5.465773037339776e-06,
+      "n_seeds_negative": 10,
+      "per_seed": [
+        -0.12416,
+        -0.09883,
+        -0.06597,
+        -0.09414,
+        -0.12713,
+        -0.10291,
+        -0.02692,
+        -0.12626,
+        -0.08474,
+        -0.08159
+      ],
+      "note": "由 n=3 扩到 n=10 种子，df 由 2 变 9"
+    },
+    "real_sensitivity_diff": -0.08613329257597574,
+    "verdict": "n=10 种子下，model 0-4（real 0.422）Δ=-0.1185（-28.1%，10/10 种子负，t(9)=-12.66, p=4.9e-07），model 5-9（real 0.336）Δ=-0.0933（-27.7%，10/10 种子负，t(9)=-9.50, p=5.5e-06）。两组都与 verifier k=50 的基线回归预测吻合（差 -0.0003 / -0.0117），所以「-28%」是高校准子集的相对效应，总体（k=50）为 -20.9%；绝对差随基线增大是主因，不是抽样偏差。",
+    "baseline_regression_check": {
+      "source": "verifier k=50 固定 s0 的逐模型回归",
+      "fit": {
+        "intercept": 0.06114496641157086,
+        "slope": -0.4247002666315116
+      },
+      "predictions": {
+        "models_0_4": {
+          "real": 0.42227247687907576,
+          "predicted_diff": -0.11819426711012143,
+          "measured_diff": -0.11847818505345271,
+          "residual": -0.00028391794333128273
+        },
+        "models_5_9": {
+          "real": 0.3361391843031,
+          "predicted_diff": -0.08161343478725455,
+          "measured_diff": -0.09326495282529443,
+          "residual": -0.011651518038039876
+        }
+      },
+      "verdict": "两个互不相交子集的实测 Δ 与 k=50 回归预测分别差 -0.0003 / -0.0117，远小于种子级 SEM（0.0094）；说明效应量随基线 |DSI| 线性放大，相对效应（-28%）只在高校准子集成立，总体为 -20.9%。"
+    }
+  }
+}

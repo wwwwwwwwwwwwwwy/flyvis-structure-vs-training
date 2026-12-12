@@ -1,0 +1,64 @@
+{
+ "n_movies": 60,
+ "note": "features = T4a-d spatial mean per frame, 5-fold CV logistic regression",
+ "rows": [
+  {
+   "cv_mean": 0.9167,
+   "cv_sd": 0.0527,
+   "cv_folds": [
+    0.8333,
+    1.0,
+    0.9167,
+    0.9167,
+    0.9167
+   ],
+   "arm": "random_real",
+   "spec": "fib25-fib19_v2.2.json",
+   "n_cells": 45669,
+   "feat_shape": [
+    60,
+    80
+   ],
+   "feat_std_mean": 2e-05
+  },
+  {
+   "cv_mean": 0.9667,
+   "cv_sd": 0.0408,
+   "cv_folds": [
+    0.9167,
+    1.0,
+    0.9167,
+    1.0,
+    1.0
+   ],
+   "arm": "random_s0",
+   "spec": "fib25-fib19_v2.2_retino_s0.json",
+   "n_cells": 45669,
+   "feat_shape": [
+    60,
+    80
+   ],
+   "feat_std_mean": 2e-05
+  },
+  {
+   "cv_mean": 1.0,
+   "cv_sd": 0.0,
+   "cv_folds": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "arm": "trained",
+   "spec": "fib25-fib19_v2.2.json",
+   "n_cells": 45669,
+   "feat_shape": [
+    60,
+    80
+   ],
+   "feat_std_mean": 0.01648
+  }
+ ],
+ "elapsed_s": 92.0
+}

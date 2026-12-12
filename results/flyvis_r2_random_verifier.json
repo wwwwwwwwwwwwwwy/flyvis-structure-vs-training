@@ -1,0 +1,29 @@
+{
+ "spec": "fib25-fib19_v2.2_retino_s0.json",
+ "arm": "r2 structure + random weights (Gaussian with same mean/std per tensor)",
+ "rows": [
+  {
+   "seed": 0,
+   "balanced": 0.6587301587301587
+  },
+  {
+   "seed": 1,
+   "balanced": 0.503968253968254
+  },
+  {
+   "seed": 2,
+   "balanced": 0.48809523809523814
+  },
+  {
+   "seed": 3,
+   "balanced": 0.6547619047619048
+  },
+  {
+   "seed": 4,
+   "balanced": 0.5753968253968254
+  }
+ ],
+ "mean": 0.5761904761904761,
+ "std": 0.08056630626518395,
+ "n": 5
+}

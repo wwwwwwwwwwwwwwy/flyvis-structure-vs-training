@@ -1,0 +1,1611 @@
+{
+  "task": "t12: spatial DSI paired test, real vs r2_s0, all 50 pretrained models",
+  "protocol": {
+    "stimulus": "120-hex bright bar sweeping across 721 hex columns in 20 frames, forward and reverse, dt=1/50 s",
+    "readout": "T4a-d per-cell DSI = (R+ - R-)/(|R+| + |R-| + 1e-9), last 10 frames averaged",
+    "arms": {
+      "real": "fib25-fib19_v2.2.json",
+      "r2_s0": "fib25-fib19_v2.2_retino_s0.json"
+    },
+    "structure_r2_s0": "within-edge n_syn reassignment across nonzero displacement slots; edge sums conserved, zero/nonzero pattern preserved",
+    "weights": "official pretrained flow/0000/000..049 best_chkpt; edges_syn_count restored from the r2_s0 structure after strict load (otherwise ckpt overwrites it)",
+    "n_models": 50,
+    "n_t4_cells_per_model": 2884,
+    "n_pairs": 50,
+    "structure_check": {
+      "n_syn_entries_changed": 1409,
+      "n_syn_entries_total": 2355,
+      "total_synapses_real": 1509.00341796875,
+      "total_synapses_r2": 1509.0035400390625
+    },
+    "cache_note": "net_real built once (base spec); net_r2 built once; each ckpt loaded in turn"
+  },
+  "primary_endpoint": {
+    "endpoint": "mean_abs_dsi",
+    "n_pairs": 50,
+    "real_mean": 0.470509093105793,
+    "real_sd": 0.1156507777427247,
+    "other_mean": 0.4330604076385498,
+    "other_sd": 0.1071139841255386,
+    "paired_diff_mean": 0.0374486854672432,
+    "paired_diff_sd": 0.04064887438207566,
+    "paired_diff_sem": 0.005748618944633166,
+    "paired_diff_ci95": [
+      0.025896403188416368,
+      0.04900096774607003
+    ],
+    "relative_change": 0.07959184214708245,
+    "paired_t": 6.514379510613552,
+    "paired_t_p": 3.7520184220545496e-08,
+    "dof": 49,
+    "wilcoxon_stat": 98.0,
+    "wilcoxon_p": 7.546860913976161e-09,
+    "sign_test": {
+      "n_negative": 7,
+      "n_positive": 43,
+      "p": 2.098677427397888e-07
+    },
+    "cohens_dz": 0.9212723854355092
+  },
+  "secondary_endpoints": {
+    "median_abs_dsi": {
+      "endpoint": "median_abs_dsi",
+      "n_pairs": 50,
+      "real_mean": 0.40139130532741546,
+      "real_sd": 0.2192335217578291,
+      "other_mean": 0.33519619032740594,
+      "other_sd": 0.17988541622599694,
+      "paired_diff_mean": 0.06619511500000953,
+      "paired_diff_sd": 0.0951970884591087,
+      "paired_diff_sem": 0.013462901359730276,
+      "paired_diff_ci95": [
+        0.039140401807582006,
+        0.09324982819243706
+      ],
+      "relative_change": 0.16491417258282184,
+      "paired_t": 4.916853598735401,
+      "paired_t_p": 1.0282837208208285e-05,
+      "dof": 49,
+      "wilcoxon_stat": 158.0,
+      "wilcoxon_p": 6.153498575260341e-06,
+      "sign_test": {
+        "n_negative": 10,
+        "n_positive": 39,
+        "p": 2.3861331676755526e-05
+      },
+      "cohens_dz": 0.6953481043534564
+    },
+    "frac_abs_gt_0.5": {
+      "endpoint": "frac_abs_gt_0.5",
+      "n_pairs": 50,
+      "real_mean": 0.4137864077669904,
+      "real_sd": 0.13228306761476324,
+      "other_mean": 0.3713661581137309,
+      "other_sd": 0.124925629495098,
+      "paired_diff_mean": 0.04242024965325937,
+      "paired_diff_sd": 0.04936232304679285,
+      "paired_diff_sem": 0.006980886672301644,
+      "paired_diff_ci95": [
+        0.02839163266339645,
+        0.05644886664312229
+      ],
+      "relative_change": 0.10251726218408527,
+      "paired_t": 6.076627747241903,
+      "paired_t_p": 1.7831168606387435e-07,
+      "dof": 49,
+      "wilcoxon_stat": 135.5,
+      "wilcoxon_p": 1.2595611858163933e-06,
+      "sign_test": {
+        "n_negative": 10,
+        "n_positive": 40,
+        "p": 2.3861331676755526e-05
+      },
+      "cohens_dz": 0.8593649373642168
+    },
+    "signed_mean": {
+      "endpoint": "signed_mean",
+      "n_pairs": 50,
+      "real_mean": 0.04140262155793607,
+      "real_sd": 0.13295597990943403,
+      "other_mean": 0.0009594566287705674,
+      "other_sd": 0.07483635854076875,
+      "paired_diff_mean": 0.040443164929165505,
+      "paired_diff_sd": 0.10463257123456979,
+      "paired_diff_sem": 0.014797280130589757,
+      "paired_diff_ci95": [
+        0.010706917201867814,
+        0.0701794126564632
+      ],
+      "relative_change": 0.9768261865392275,
+      "paired_t": 2.7331485632659716,
+      "paired_t_p": 0.008702336043577496,
+      "dof": 49,
+      "wilcoxon_stat": 362.0,
+      "wilcoxon_p": 0.007158095833210254,
+      "sign_test": {
+        "n_negative": 17,
+        "n_positive": 33,
+        "p": 0.032839137564268484
+      },
+      "cohens_dz": 0.38652557661512765
+    }
+  },
+  "cell_level_reference": {
+    "note": "per-cell diff (2884 cells x 50 models); cells within a model are not independent, 这是伪重复参考值，不作为主检验",
+    "per_model_mean_cell_diff": {
+      "mean": -0.037448682952672244,
+      "sd": 0.04064887360738255
+    },
+    "cell_frac_decreased": {
+      "mean": 0.47336338418862695,
+      "sd": 0.06726085111026249,
+      "median": 0.4696601941747573,
+      "n_models_above_half_cells_decreased": 15
+    }
+  },
+  "response_correlation": {
+    "fwd_mean": 0.8886810574725547,
+    "fwd_min": 0.657501180576033,
+    "bwd_mean": 0.9143793343443858,
+    "bwd_min": 0.7411555491649918
+  },
+  "per_model": [
+    {
+      "model": 0,
+      "ckpt_sha16": "d0e42857e738d031",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.6494956612586975,
+        "median_abs_dsi": 0.8728951215744019,
+        "frac_abs_gt_0.5": 0.6161581137309292,
+        "signed_mean": -0.21102096140384674,
+        "signed_std": 0.7266455292701721
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5723536014556885,
+        "median_abs_dsi": 0.5824111700057983,
+        "frac_abs_gt_0.5": 0.5312066574202496,
+        "signed_mean": -0.07390999794006348,
+        "signed_std": 0.69203782081604
+      },
+      "diff_mean_abs_dsi": -0.07714205980300903,
+      "rel_change_mean_abs_dsi": -0.11877226829528809,
+      "cell_diff_mean": -0.07714201509952545,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.43828016643550627,
+      "fwd_corr": 0.657501180576033,
+      "bwd_corr": 0.8661395567712552,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/000/chkpts/chkpt_00000"
+    },
+    {
+      "model": 1,
+      "ckpt_sha16": "d970fa9cd5082cf6",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.7153014540672302,
+        "median_abs_dsi": 0.9700779914855957,
+        "frac_abs_gt_0.5": 0.6966019417475728,
+        "signed_mean": 0.13061995804309845,
+        "signed_std": 0.7846085429191589
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.6061558723449707,
+        "median_abs_dsi": 0.6397538185119629,
+        "frac_abs_gt_0.5": 0.5683079056865464,
+        "signed_mean": -0.08285827934741974,
+        "signed_std": 0.706706702709198
+      },
+      "diff_mean_abs_dsi": -0.10914558172225952,
+      "rel_change_mean_abs_dsi": -0.15258681774139404,
+      "cell_diff_mean": -0.10914558172225952,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.4788488210818308,
+      "fwd_corr": 0.6839608592803118,
+      "bwd_corr": 0.837827057546869,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/001/chkpts/chkpt_00000"
+    },
+    {
+      "model": 2,
+      "ckpt_sha16": "43e68e8aaddb238b",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5625958442687988,
+        "median_abs_dsi": 0.5361914038658142,
+        "frac_abs_gt_0.5": 0.5201109570041609,
+        "signed_mean": 0.08671802282333374,
+        "signed_std": 0.6744958758354187
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5323894619941711,
+        "median_abs_dsi": 0.4407247006893158,
+        "frac_abs_gt_0.5": 0.4698335644937587,
+        "signed_mean": -0.09649971127510071,
+        "signed_std": 0.6509431004524231
+      },
+      "diff_mean_abs_dsi": -0.030206382274627686,
+      "rel_change_mean_abs_dsi": -0.053691089153289795,
+      "cell_diff_mean": -0.03020642325282097,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.4615117891816921,
+      "fwd_corr": 0.8307612203667644,
+      "bwd_corr": 0.8855365279212325,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/002/chkpts/chkpt_00000"
+    },
+    {
+      "model": 3,
+      "ckpt_sha16": "f2644780aeaa1314",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.7028934955596924,
+        "median_abs_dsi": 1.0,
+        "frac_abs_gt_0.5": 0.6678224687933426,
+        "signed_mean": 0.2188265323638916,
+        "signed_std": 0.7635129690170288
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.7071467041969299,
+        "median_abs_dsi": 1.0,
+        "frac_abs_gt_0.5": 0.7028432732316228,
+        "signed_mean": 0.001371047692373395,
+        "signed_std": 0.7950903177261353
+      },
+      "diff_mean_abs_dsi": 0.004253208637237549,
+      "rel_change_mean_abs_dsi": 0.0060509443283081055,
+      "cell_diff_mean": 0.0042531732469797134,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.3276699029126214,
+      "fwd_corr": 0.6614885918600624,
+      "bwd_corr": 0.8113980183581404,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/003/chkpts/chkpt_00000"
+    },
+    {
+      "model": 4,
+      "ckpt_sha16": "0a8cb1e39d4f594f",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5615590214729309,
+        "median_abs_dsi": 0.5260338187217712,
+        "frac_abs_gt_0.5": 0.5149098474341193,
+        "signed_mean": -0.1647266298532486,
+        "signed_std": 0.6500879526138306
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5223379135131836,
+        "median_abs_dsi": 0.4488397538661957,
+        "frac_abs_gt_0.5": 0.470873786407767,
+        "signed_mean": -0.021085239946842194,
+        "signed_std": 0.6441464424133301
+      },
+      "diff_mean_abs_dsi": -0.039221107959747314,
+      "rel_change_mean_abs_dsi": -0.06984323263168335,
+      "cell_diff_mean": -0.039221033453941345,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.46497919556171985,
+      "fwd_corr": 0.8450939656208879,
+      "bwd_corr": 0.7701451135489761,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/004/chkpts/chkpt_00000"
+    },
+    {
+      "model": 5,
+      "ckpt_sha16": "8066e710eb113e4c",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.6274418830871582,
+        "median_abs_dsi": 0.7339009642601013,
+        "frac_abs_gt_0.5": 0.6009015256588072,
+        "signed_mean": -0.3485594391822815,
+        "signed_std": 0.6439714431762695
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4941228926181793,
+        "median_abs_dsi": 0.3990843892097473,
+        "frac_abs_gt_0.5": 0.43377253814147015,
+        "signed_mean": -0.1735817790031433,
+        "signed_std": 0.5871800780296326
+      },
+      "diff_mean_abs_dsi": -0.13331899046897888,
+      "rel_change_mean_abs_dsi": -0.21248024702072144,
+      "cell_diff_mean": -0.1333189755678177,
+      "cell_diff_median": -0.04507908225059509,
+      "cell_frac_decreased": 0.5495839112343966,
+      "fwd_corr": 0.8170963287346648,
+      "bwd_corr": 0.7411555491649918,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/005/chkpts/chkpt_00000"
+    },
+    {
+      "model": 6,
+      "ckpt_sha16": "e802cf3dbdea7d86",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5492405295372009,
+        "median_abs_dsi": 0.5100642442703247,
+        "frac_abs_gt_0.5": 0.5034674063800277,
+        "signed_mean": 0.13754302263259888,
+        "signed_std": 0.6745413541793823
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5047707557678223,
+        "median_abs_dsi": 0.42243534326553345,
+        "frac_abs_gt_0.5": 0.47156726768377255,
+        "signed_mean": 0.03954789415001869,
+        "signed_std": 0.6420538425445557
+      },
+      "diff_mean_abs_dsi": -0.04446977376937866,
+      "rel_change_mean_abs_dsi": -0.08096593618392944,
+      "cell_diff_mean": -0.044469889253377914,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.44382801664355065,
+      "fwd_corr": 0.9399205611397012,
+      "bwd_corr": 0.9599489806630231,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/006/chkpts/chkpt_00000"
+    },
+    {
+      "model": 7,
+      "ckpt_sha16": "bd7a350499b6c223",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5214806199073792,
+        "median_abs_dsi": 0.4321803152561188,
+        "frac_abs_gt_0.5": 0.4760748959778086,
+        "signed_mean": 0.1881285458803177,
+        "signed_std": 0.6348910927772522
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4306408166885376,
+        "median_abs_dsi": 0.26490843296051025,
+        "frac_abs_gt_0.5": 0.3682385575589459,
+        "signed_mean": 0.12946775555610657,
+        "signed_std": 0.559849739074707
+      },
+      "diff_mean_abs_dsi": -0.09083980321884155,
+      "rel_change_mean_abs_dsi": -0.17419594526290894,
+      "cell_diff_mean": -0.09083982557058334,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.4972260748959778,
+      "fwd_corr": 0.9210363063321366,
+      "bwd_corr": 0.9115918692482037,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/007/chkpts/chkpt_00000"
+    },
+    {
+      "model": 8,
+      "ckpt_sha16": "bba5f420ac3812fc",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.45906487107276917,
+        "median_abs_dsi": 0.30016058683395386,
+        "frac_abs_gt_0.5": 0.4001386962552011,
+        "signed_mean": 0.1729225367307663,
+        "signed_std": 0.5772778987884521
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.37474560737609863,
+        "median_abs_dsi": 0.2146945595741272,
+        "frac_abs_gt_0.5": 0.3106796116504854,
+        "signed_mean": -0.004987245891243219,
+        "signed_std": 0.5183380246162415
+      },
+      "diff_mean_abs_dsi": -0.08431926369667053,
+      "rel_change_mean_abs_dsi": -0.1836761236190796,
+      "cell_diff_mean": -0.08431923389434814,
+      "cell_diff_median": -0.02065640687942505,
+      "cell_frac_decreased": 0.5572122052704577,
+      "fwd_corr": 0.9017503071050197,
+      "bwd_corr": 0.922342997630468,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/008/chkpts/chkpt_00000"
+    },
+    {
+      "model": 9,
+      "ckpt_sha16": "0b6f3bb371f08965",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5388262271881104,
+        "median_abs_dsi": 0.5098705291748047,
+        "frac_abs_gt_0.5": 0.5055478502080444,
+        "signed_mean": 0.14922532439231873,
+        "signed_std": 0.6579154133796692
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.46262168884277344,
+        "median_abs_dsi": 0.27919134497642517,
+        "frac_abs_gt_0.5": 0.4067267683772538,
+        "signed_mean": 0.0196989756077528,
+        "signed_std": 0.6144190430641174
+      },
+      "diff_mean_abs_dsi": -0.07620453834533691,
+      "rel_change_mean_abs_dsi": -0.1414269208908081,
+      "cell_diff_mean": -0.07620459794998169,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.49826629680998613,
+      "fwd_corr": 0.968311624612602,
+      "bwd_corr": 0.9774426200258057,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/009/chkpts/chkpt_00000"
+    },
+    {
+      "model": 10,
+      "ckpt_sha16": "d25ae1efadb57d6d",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4902617931365967,
+        "median_abs_dsi": 0.3796340823173523,
+        "frac_abs_gt_0.5": 0.4160887656033287,
+        "signed_mean": 0.09564858675003052,
+        "signed_std": 0.6105116009712219
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.44959262013435364,
+        "median_abs_dsi": 0.3046884834766388,
+        "frac_abs_gt_0.5": 0.3828016643550624,
+        "signed_mean": 0.03195478394627571,
+        "signed_std": 0.5721169710159302
+      },
+      "diff_mean_abs_dsi": -0.04066917300224304,
+      "rel_change_mean_abs_dsi": -0.08295398950576782,
+      "cell_diff_mean": -0.04066917300224304,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.46359223300970875,
+      "fwd_corr": 0.8410383583454599,
+      "bwd_corr": 0.9257135291042738,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/010/chkpts/chkpt_00000"
+    },
+    {
+      "model": 11,
+      "ckpt_sha16": "d7066d79621e4f6f",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.47995930910110474,
+        "median_abs_dsi": 0.3254956603050232,
+        "frac_abs_gt_0.5": 0.4212898751733703,
+        "signed_mean": 0.12721268832683563,
+        "signed_std": 0.6068462133407593
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4718893766403198,
+        "median_abs_dsi": 0.3202512860298157,
+        "frac_abs_gt_0.5": 0.4119278779472954,
+        "signed_mean": 0.07191430777311325,
+        "signed_std": 0.6091619729995728
+      },
+      "diff_mean_abs_dsi": -0.008069932460784912,
+      "rel_change_mean_abs_dsi": -0.01681375503540039,
+      "cell_diff_mean": -0.008069900795817375,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.45596393897364773,
+      "fwd_corr": 0.9233709242004638,
+      "bwd_corr": 0.9328256682324432,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/011/chkpts/chkpt_00000"
+    },
+    {
+      "model": 12,
+      "ckpt_sha16": "9f05a0de422649b2",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5666359066963196,
+        "median_abs_dsi": 0.5258150100708008,
+        "frac_abs_gt_0.5": 0.5083217753120666,
+        "signed_mean": 0.25090542435646057,
+        "signed_std": 0.6478869915008545
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.524813175201416,
+        "median_abs_dsi": 0.43271350860595703,
+        "frac_abs_gt_0.5": 0.4712205270457698,
+        "signed_mean": 0.1104770302772522,
+        "signed_std": 0.6407407522201538
+      },
+      "diff_mean_abs_dsi": -0.041822731494903564,
+      "rel_change_mean_abs_dsi": -0.07380884885787964,
+      "cell_diff_mean": -0.04182269051671028,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.44105409153952846,
+      "fwd_corr": 0.8645871470624472,
+      "bwd_corr": 0.9049369603692466,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/012/chkpts/chkpt_00000"
+    },
+    {
+      "model": 13,
+      "ckpt_sha16": "b09ea4cb75f56b67",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3349319398403168,
+        "median_abs_dsi": 0.17375347018241882,
+        "frac_abs_gt_0.5": 0.27045769764216365,
+        "signed_mean": 0.13326041400432587,
+        "signed_std": 0.47301626205444336
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.331375390291214,
+        "median_abs_dsi": 0.160908505320549,
+        "frac_abs_gt_0.5": 0.2697642163661581,
+        "signed_mean": 0.07015447318553925,
+        "signed_std": 0.4830336570739746
+      },
+      "diff_mean_abs_dsi": -0.003556549549102783,
+      "rel_change_mean_abs_dsi": -0.010618746280670166,
+      "cell_diff_mean": -0.0035565111320465803,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.45561719833564496,
+      "fwd_corr": 0.9662146491216921,
+      "bwd_corr": 0.9686558705482985,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/013/chkpts/chkpt_00000"
+    },
+    {
+      "model": 14,
+      "ckpt_sha16": "8b7916b1fdc7b737",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.6515909433364868,
+        "median_abs_dsi": 0.8480496406555176,
+        "frac_abs_gt_0.5": 0.6390429958391124,
+        "signed_mean": 0.21947360038757324,
+        "signed_std": 0.7244208455085754
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.6041795611381531,
+        "median_abs_dsi": 0.6615320444107056,
+        "frac_abs_gt_0.5": 0.562760055478502,
+        "signed_mean": 0.22402727603912354,
+        "signed_std": 0.679015040397644
+      },
+      "diff_mean_abs_dsi": -0.04741138219833374,
+      "rel_change_mean_abs_dsi": -0.07276248931884766,
+      "cell_diff_mean": -0.047411300241947174,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.39701803051317613,
+      "fwd_corr": 0.7715074921438564,
+      "bwd_corr": 0.9052684484602401,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/014/chkpts/chkpt_00000"
+    },
+    {
+      "model": 15,
+      "ckpt_sha16": "e3a7a95e7be58256",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4903663396835327,
+        "median_abs_dsi": 0.35187751054763794,
+        "frac_abs_gt_0.5": 0.4275312066574202,
+        "signed_mean": -0.25518015027046204,
+        "signed_std": 0.5686299800872803
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3984079658985138,
+        "median_abs_dsi": 0.2538069188594818,
+        "frac_abs_gt_0.5": 0.329750346740638,
+        "signed_mean": -0.03516740724444389,
+        "signed_std": 0.5349808931350708
+      },
+      "diff_mean_abs_dsi": -0.09195837378501892,
+      "rel_change_mean_abs_dsi": -0.18752992153167725,
+      "cell_diff_mean": -0.0919584184885025,
+      "cell_diff_median": -0.015487623400986195,
+      "cell_frac_decreased": 0.5492371705963939,
+      "fwd_corr": 0.7917835418738475,
+      "bwd_corr": 0.7559217056101482,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/015/chkpts/chkpt_00000"
+    },
+    {
+      "model": 16,
+      "ckpt_sha16": "e8a2a50dee28c00c",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5128393769264221,
+        "median_abs_dsi": 0.4176297187805176,
+        "frac_abs_gt_0.5": 0.4680998613037448,
+        "signed_mean": -0.03843347355723381,
+        "signed_std": 0.6575639843940735
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5086340308189392,
+        "median_abs_dsi": 0.43364256620407104,
+        "frac_abs_gt_0.5": 0.47156726768377255,
+        "signed_mean": -0.05883505940437317,
+        "signed_std": 0.6490173935890198
+      },
+      "diff_mean_abs_dsi": -0.00420534610748291,
+      "rel_change_mean_abs_dsi": -0.008200109004974365,
+      "cell_diff_mean": -0.004205391742289066,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.4133148404993065,
+      "fwd_corr": 0.9372739612039565,
+      "bwd_corr": 0.9320550314782464,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/016/chkpts/chkpt_00000"
+    },
+    {
+      "model": 17,
+      "ckpt_sha16": "9118f753f7ba5fbd",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.653752863407135,
+        "median_abs_dsi": 0.8453366756439209,
+        "frac_abs_gt_0.5": 0.6158113730929264,
+        "signed_mean": 0.1923493593931198,
+        "signed_std": 0.7302055358886719
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.6488494873046875,
+        "median_abs_dsi": 0.8414283394813538,
+        "frac_abs_gt_0.5": 0.608876560332871,
+        "signed_mean": 0.18547190725803375,
+        "signed_std": 0.7283762097358704
+      },
+      "diff_mean_abs_dsi": -0.00490337610244751,
+      "rel_change_mean_abs_dsi": -0.007500350475311279,
+      "cell_diff_mean": -0.004903417080640793,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.3339112343966713,
+      "fwd_corr": 0.693118241188508,
+      "bwd_corr": 0.8637906432430249,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/017/chkpts/chkpt_00000"
+    },
+    {
+      "model": 18,
+      "ckpt_sha16": "8746384161720d73",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4136882424354553,
+        "median_abs_dsi": 0.2672579884529114,
+        "frac_abs_gt_0.5": 0.33737864077669905,
+        "signed_mean": 0.14715541899204254,
+        "signed_std": 0.5372657179832458
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.39930036664009094,
+        "median_abs_dsi": 0.28229960799217224,
+        "frac_abs_gt_0.5": 0.3245492371705964,
+        "signed_mean": 0.05026565119624138,
+        "signed_std": 0.5337468385696411
+      },
+      "diff_mean_abs_dsi": -0.01438787579536438,
+      "rel_change_mean_abs_dsi": -0.034779489040374756,
+      "cell_diff_mean": -0.01438787579536438,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.4472954230235784,
+      "fwd_corr": 0.9217815326049067,
+      "bwd_corr": 0.9489811886287619,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/018/chkpts/chkpt_00000"
+    },
+    {
+      "model": 19,
+      "ckpt_sha16": "5296e5bc4e8a7fea",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.452455997467041,
+        "median_abs_dsi": 0.3147246539592743,
+        "frac_abs_gt_0.5": 0.3963245492371706,
+        "signed_mean": 0.00500716594979167,
+        "signed_std": 0.5885990858078003
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.383133202791214,
+        "median_abs_dsi": 0.22158384323120117,
+        "frac_abs_gt_0.5": 0.31865464632454926,
+        "signed_mean": -0.016826579347252846,
+        "signed_std": 0.5219212174415588
+      },
+      "diff_mean_abs_dsi": -0.06932279467582703,
+      "rel_change_mean_abs_dsi": -0.1532144546508789,
+      "cell_diff_mean": -0.06932280212640762,
+      "cell_diff_median": -0.005110245198011398,
+      "cell_frac_decreased": 0.5249653259361997,
+      "fwd_corr": 0.840984910288115,
+      "bwd_corr": 0.8872682012583959,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/019/chkpts/chkpt_00000"
+    },
+    {
+      "model": 20,
+      "ckpt_sha16": "bc3db0f974767710",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4167214334011078,
+        "median_abs_dsi": 0.2543219327926636,
+        "frac_abs_gt_0.5": 0.340499306518724,
+        "signed_mean": 0.07558222115039825,
+        "signed_std": 0.561279833316803
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3989228904247284,
+        "median_abs_dsi": 0.24093717336654663,
+        "frac_abs_gt_0.5": 0.3235090152565881,
+        "signed_mean": 0.0002574603131506592,
+        "signed_std": 0.5428775548934937
+      },
+      "diff_mean_abs_dsi": -0.017798542976379395,
+      "rel_change_mean_abs_dsi": -0.04271090030670166,
+      "cell_diff_mean": -0.01779850386083126,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.46081830790568656,
+      "fwd_corr": 0.7696950609717025,
+      "bwd_corr": 0.8580886977102613,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/020/chkpts/chkpt_00000"
+    },
+    {
+      "model": 21,
+      "ckpt_sha16": "bf2cde69d7625d1b",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5172318816184998,
+        "median_abs_dsi": 0.4535486698150635,
+        "frac_abs_gt_0.5": 0.4746879334257975,
+        "signed_mean": -0.041894830763339996,
+        "signed_std": 0.6502818465232849
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.44084739685058594,
+        "median_abs_dsi": 0.2998693585395813,
+        "frac_abs_gt_0.5": 0.38106796116504854,
+        "signed_mean": -0.03151047229766846,
+        "signed_std": 0.5929726958274841
+      },
+      "diff_mean_abs_dsi": -0.07638448476791382,
+      "rel_change_mean_abs_dsi": -0.1476793885231018,
+      "cell_diff_mean": -0.0763845220208168,
+      "cell_diff_median": -8.940696716308594e-08,
+      "cell_frac_decreased": 0.5010402219140083,
+      "fwd_corr": 0.7408135388445546,
+      "bwd_corr": 0.81702615352338,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/021/chkpts/chkpt_00000"
+    },
+    {
+      "model": 22,
+      "ckpt_sha16": "12d15d6d606c3681",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4773513376712799,
+        "median_abs_dsi": 0.34156903624534607,
+        "frac_abs_gt_0.5": 0.4108876560332871,
+        "signed_mean": 0.030769655480980873,
+        "signed_std": 0.6103708744049072
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.412566602230072,
+        "median_abs_dsi": 0.2824205756187439,
+        "frac_abs_gt_0.5": 0.3356449375866852,
+        "signed_mean": -0.03326108679175377,
+        "signed_std": 0.5479499101638794
+      },
+      "diff_mean_abs_dsi": -0.06478473544120789,
+      "rel_change_mean_abs_dsi": -0.13571709394454956,
+      "cell_diff_mean": -0.06478473544120789,
+      "cell_diff_median": -0.012648224830627441,
+      "cell_frac_decreased": 0.5599861303744799,
+      "fwd_corr": 0.972792447084653,
+      "bwd_corr": 0.9739821168318745,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/022/chkpts/chkpt_00000"
+    },
+    {
+      "model": 23,
+      "ckpt_sha16": "6915c254e4de0f18",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5743164420127869,
+        "median_abs_dsi": 0.558358907699585,
+        "frac_abs_gt_0.5": 0.5287794729542302,
+        "signed_mean": 0.2103651612997055,
+        "signed_std": 0.6557978391647339
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5626427531242371,
+        "median_abs_dsi": 0.5544226169586182,
+        "frac_abs_gt_0.5": 0.5384882108183079,
+        "signed_mean": -0.005109654739499092,
+        "signed_std": 0.6734933257102966
+      },
+      "diff_mean_abs_dsi": -0.011673688888549805,
+      "rel_change_mean_abs_dsi": -0.02032625675201416,
+      "cell_diff_mean": -0.01167373638600111,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.40464632454923716,
+      "fwd_corr": 0.7904851968815146,
+      "bwd_corr": 0.8937163210490742,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/023/chkpts/chkpt_00000"
+    },
+    {
+      "model": 24,
+      "ckpt_sha16": "00df16e8308194f1",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5578780770301819,
+        "median_abs_dsi": 0.5412800312042236,
+        "frac_abs_gt_0.5": 0.5169902912621359,
+        "signed_mean": 0.2560114562511444,
+        "signed_std": 0.6294220089912415
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5138828158378601,
+        "median_abs_dsi": 0.4329637587070465,
+        "frac_abs_gt_0.5": 0.4646324549237171,
+        "signed_mean": -0.014951800927519798,
+        "signed_std": 0.6423805356025696
+      },
+      "diff_mean_abs_dsi": -0.04399526119232178,
+      "rel_change_mean_abs_dsi": -0.0788617730140686,
+      "cell_diff_mean": -0.04399526119232178,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.481622746185853,
+      "fwd_corr": 0.8496298252062701,
+      "bwd_corr": 0.8996224247241555,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/024/chkpts/chkpt_00000"
+    },
+    {
+      "model": 25,
+      "ckpt_sha16": "06dea4a4ff6d11ae",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4734308421611786,
+        "median_abs_dsi": 0.40686774253845215,
+        "frac_abs_gt_0.5": 0.4254507628294036,
+        "signed_mean": -0.06836294382810593,
+        "signed_std": 0.5842477679252625
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.42114824056625366,
+        "median_abs_dsi": 0.36265653371810913,
+        "frac_abs_gt_0.5": 0.3474341192787795,
+        "signed_mean": -0.00967335794121027,
+        "signed_std": 0.5223100185394287
+      },
+      "diff_mean_abs_dsi": -0.05228260159492493,
+      "rel_change_mean_abs_dsi": -0.11043345928192139,
+      "cell_diff_mean": -0.052282556891441345,
+      "cell_diff_median": -0.006576349027454853,
+      "cell_frac_decreased": 0.5166435506241331,
+      "fwd_corr": 0.907276998178207,
+      "bwd_corr": 0.8851415886257709,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/025/chkpts/chkpt_00000"
+    },
+    {
+      "model": 26,
+      "ckpt_sha16": "e3d1896545cbf7c5",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.49124184250831604,
+        "median_abs_dsi": 0.3933877944946289,
+        "frac_abs_gt_0.5": 0.46116504854368934,
+        "signed_mean": -0.08876782655715942,
+        "signed_std": 0.6418830752372742
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.42847543954849243,
+        "median_abs_dsi": 0.29537689685821533,
+        "frac_abs_gt_0.5": 0.4011789181692094,
+        "signed_mean": -0.027544476091861725,
+        "signed_std": 0.584552526473999
+      },
+      "diff_mean_abs_dsi": -0.06276640295982361,
+      "rel_change_mean_abs_dsi": -0.12777090072631836,
+      "cell_diff_mean": -0.06276632100343704,
+      "cell_diff_median": -0.003297580871731043,
+      "cell_frac_decreased": 0.5298196948682385,
+      "fwd_corr": 0.9502063456761146,
+      "bwd_corr": 0.9394663720648511,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/026/chkpts/chkpt_00000"
+    },
+    {
+      "model": 27,
+      "ckpt_sha16": "3432e0a955d8fe38",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4691130816936493,
+        "median_abs_dsi": 0.3205571174621582,
+        "frac_abs_gt_0.5": 0.3977115117891817,
+        "signed_mean": 0.20808623731136322,
+        "signed_std": 0.5748223662376404
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4827427864074707,
+        "median_abs_dsi": 0.38049644231796265,
+        "frac_abs_gt_0.5": 0.4379334257975035,
+        "signed_mean": 0.0016134238103404641,
+        "signed_std": 0.619644284248352
+      },
+      "diff_mean_abs_dsi": 0.013629704713821411,
+      "rel_change_mean_abs_dsi": 0.02905416488647461,
+      "cell_diff_mean": 0.01362970843911171,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.45319001386962554,
+      "fwd_corr": 0.8878132818069533,
+      "bwd_corr": 0.931137293888185,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/027/chkpts/chkpt_00000"
+    },
+    {
+      "model": 28,
+      "ckpt_sha16": "386721618cf7679e",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3062709867954254,
+        "median_abs_dsi": 0.16430461406707764,
+        "frac_abs_gt_0.5": 0.23439667128987518,
+        "signed_mean": 0.08812426030635834,
+        "signed_std": 0.4422670304775238
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.2510078549385071,
+        "median_abs_dsi": 0.13245847821235657,
+        "frac_abs_gt_0.5": 0.16192787794729543,
+        "signed_mean": 0.003885494079440832,
+        "signed_std": 0.3873516619205475
+      },
+      "diff_mean_abs_dsi": -0.055263131856918335,
+      "rel_change_mean_abs_dsi": -0.18043869733810425,
+      "cell_diff_mean": -0.055263131856918335,
+      "cell_diff_median": -0.005756892263889313,
+      "cell_frac_decreased": 0.5516643550624133,
+      "fwd_corr": 0.9713907332376369,
+      "bwd_corr": 0.9779170973651552,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/028/chkpts/chkpt_00000"
+    },
+    {
+      "model": 29,
+      "ckpt_sha16": "3de9d0cfa563cfa1",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.43670767545700073,
+        "median_abs_dsi": 0.2815467119216919,
+        "frac_abs_gt_0.5": 0.37933425797503467,
+        "signed_mean": 0.0767708495259285,
+        "signed_std": 0.5772965550422668
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3767128884792328,
+        "median_abs_dsi": 0.18248319625854492,
+        "frac_abs_gt_0.5": 0.3131067961165049,
+        "signed_mean": 0.023532962426543236,
+        "signed_std": 0.5355172157287598
+      },
+      "diff_mean_abs_dsi": -0.059994786977767944,
+      "rel_change_mean_abs_dsi": -0.13737976551055908,
+      "cell_diff_mean": -0.05999482795596123,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.4788488210818308,
+      "fwd_corr": 0.9763823490811158,
+      "bwd_corr": 0.9701216494053054,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/029/chkpts/chkpt_00000"
+    },
+    {
+      "model": 30,
+      "ckpt_sha16": "ee7f838f7bb1349f",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3380388021469116,
+        "median_abs_dsi": 0.16825035214424133,
+        "frac_abs_gt_0.5": 0.28224687933425796,
+        "signed_mean": 0.11830740422010422,
+        "signed_std": 0.48038336634635925
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.34116727113723755,
+        "median_abs_dsi": 0.18637007474899292,
+        "frac_abs_gt_0.5": 0.289875173370319,
+        "signed_mean": 0.12820380926132202,
+        "signed_std": 0.47673988342285156
+      },
+      "diff_mean_abs_dsi": 0.0031284689903259277,
+      "rel_change_mean_abs_dsi": 0.009254813194274902,
+      "cell_diff_mean": 0.003128491574898362,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.49930651872399445,
+      "fwd_corr": 0.9376561646922422,
+      "bwd_corr": 0.931415086749218,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/030/chkpts/chkpt_00000"
+    },
+    {
+      "model": 31,
+      "ckpt_sha16": "6cb3d2f5f2479526",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.2997952401638031,
+        "median_abs_dsi": 0.2116548866033554,
+        "frac_abs_gt_0.5": 0.22018030513176146,
+        "signed_mean": 0.05602947995066643,
+        "signed_std": 0.4085743725299835
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.2968408167362213,
+        "median_abs_dsi": 0.22073960304260254,
+        "frac_abs_gt_0.5": 0.2035367545076283,
+        "signed_mean": 0.011002015322446823,
+        "signed_std": 0.404509574174881
+      },
+      "diff_mean_abs_dsi": -0.002954423427581787,
+      "rel_change_mean_abs_dsi": -0.009854793548583984,
+      "cell_diff_mean": -0.0029544320423156023,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.4878640776699029,
+      "fwd_corr": 0.9113426675353891,
+      "bwd_corr": 0.9369484093237039,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/031/chkpts/chkpt_00000"
+    },
+    {
+      "model": 32,
+      "ckpt_sha16": "6436dcca73bcf89a",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.46858394145965576,
+        "median_abs_dsi": 0.33387887477874756,
+        "frac_abs_gt_0.5": 0.417128987517337,
+        "signed_mean": -0.058768380433321,
+        "signed_std": 0.5997883677482605
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.39408791065216064,
+        "median_abs_dsi": 0.23638811707496643,
+        "frac_abs_gt_0.5": 0.3196948682385576,
+        "signed_mean": -0.0351535938680172,
+        "signed_std": 0.5374726057052612
+      },
+      "diff_mean_abs_dsi": -0.07449603080749512,
+      "rel_change_mean_abs_dsi": -0.15898120403289795,
+      "cell_diff_mean": -0.07449601590633392,
+      "cell_diff_median": -0.011738289147615433,
+      "cell_frac_decreased": 0.5325936199722607,
+      "fwd_corr": 0.9564212574985976,
+      "bwd_corr": 0.9613619411774961,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/032/chkpts/chkpt_00000"
+    },
+    {
+      "model": 33,
+      "ckpt_sha16": "44e097e46926fa38",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.33859121799468994,
+        "median_abs_dsi": 0.24202296137809753,
+        "frac_abs_gt_0.5": 0.23231622746185854,
+        "signed_mean": 0.0457380972802639,
+        "signed_std": 0.446653813123703
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.28927141427993774,
+        "median_abs_dsi": 0.1975252479314804,
+        "frac_abs_gt_0.5": 0.16608876560332872,
+        "signed_mean": 0.02046930603682995,
+        "signed_std": 0.40369176864624023
+      },
+      "diff_mean_abs_dsi": -0.0493198037147522,
+      "rel_change_mean_abs_dsi": -0.14566177129745483,
+      "cell_diff_mean": -0.0493197925388813,
+      "cell_diff_median": -0.03994935750961304,
+      "cell_frac_decreased": 0.6449375866851595,
+      "fwd_corr": 0.9106155912439492,
+      "bwd_corr": 0.9190054373349587,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/033/chkpts/chkpt_00000"
+    },
+    {
+      "model": 34,
+      "ckpt_sha16": "63c61eedfedd453f",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.35666409134864807,
+        "median_abs_dsi": 0.20681685209274292,
+        "frac_abs_gt_0.5": 0.2777392510402219,
+        "signed_mean": 0.15451379120349884,
+        "signed_std": 0.4834192395210266
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.29818612337112427,
+        "median_abs_dsi": 0.1771361231803894,
+        "frac_abs_gt_0.5": 0.21809986130374479,
+        "signed_mean": 0.003595795249566436,
+        "signed_std": 0.4381093382835388
+      },
+      "diff_mean_abs_dsi": -0.058477967977523804,
+      "rel_change_mean_abs_dsi": -0.1639581322669983,
+      "cell_diff_mean": -0.05847794562578201,
+      "cell_diff_median": -0.0021373359486460686,
+      "cell_frac_decreased": 0.5180305131761442,
+      "fwd_corr": 0.9521807421283731,
+      "bwd_corr": 0.9619774879892141,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/034/chkpts/chkpt_00000"
+    },
+    {
+      "model": 35,
+      "ckpt_sha16": "0871834dbdd7b768",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.2853143513202667,
+        "median_abs_dsi": 0.1559360772371292,
+        "frac_abs_gt_0.5": 0.19902912621359223,
+        "signed_mean": -0.04163200408220291,
+        "signed_std": 0.42820608615875244
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.2697621285915375,
+        "median_abs_dsi": 0.1646338254213333,
+        "frac_abs_gt_0.5": 0.1834257975034674,
+        "signed_mean": -0.013648342341184616,
+        "signed_std": 0.40060800313949585
+      },
+      "diff_mean_abs_dsi": -0.015552222728729248,
+      "rel_change_mean_abs_dsi": -0.054509103298187256,
+      "cell_diff_mean": -0.015552212484180927,
+      "cell_diff_median": 0.001717735081911087,
+      "cell_frac_decreased": 0.42857142857142855,
+      "fwd_corr": 0.9535571094956177,
+      "bwd_corr": 0.9568841879384924,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/035/chkpts/chkpt_00000"
+    },
+    {
+      "model": 36,
+      "ckpt_sha16": "a1f462a2b2a2c25e",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.521340012550354,
+        "median_abs_dsi": 0.43604230880737305,
+        "frac_abs_gt_0.5": 0.47954230235783635,
+        "signed_mean": -0.007378592621535063,
+        "signed_std": 0.6636630296707153
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.47765085101127625,
+        "median_abs_dsi": 0.3403220772743225,
+        "frac_abs_gt_0.5": 0.44105409153952846,
+        "signed_mean": -0.15150851011276245,
+        "signed_std": 0.6097790598869324
+      },
+      "diff_mean_abs_dsi": -0.04368916153907776,
+      "rel_change_mean_abs_dsi": -0.08380168676376343,
+      "cell_diff_mean": -0.04368916153907776,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.4656726768377254,
+      "fwd_corr": 0.8389779533372292,
+      "bwd_corr": 0.858011149090331,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/036/chkpts/chkpt_00000"
+    },
+    {
+      "model": 37,
+      "ckpt_sha16": "7f8c22ded9360c59",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3570179045200348,
+        "median_abs_dsi": 0.190610870718956,
+        "frac_abs_gt_0.5": 0.2961165048543689,
+        "signed_mean": 0.07509627193212509,
+        "signed_std": 0.4986940622329712
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3474005162715912,
+        "median_abs_dsi": 0.18023556470870972,
+        "frac_abs_gt_0.5": 0.2884882108183079,
+        "signed_mean": 0.061199087649583817,
+        "signed_std": 0.49328792095184326
+      },
+      "diff_mean_abs_dsi": -0.009617388248443604,
+      "rel_change_mean_abs_dsi": -0.026938140392303467,
+      "cell_diff_mean": -0.009617392905056477,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.4431345353675451,
+      "fwd_corr": 0.9771289466166665,
+      "bwd_corr": 0.9781625520566558,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/037/chkpts/chkpt_00000"
+    },
+    {
+      "model": 38,
+      "ckpt_sha16": "53b23b512decc973",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5055579543113708,
+        "median_abs_dsi": 0.461006760597229,
+        "frac_abs_gt_0.5": 0.47156726768377255,
+        "signed_mean": 0.1298786699771881,
+        "signed_std": 0.6128508448600769
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.405716210603714,
+        "median_abs_dsi": 0.2588104009628296,
+        "frac_abs_gt_0.5": 0.340499306518724,
+        "signed_mean": 0.019459351897239685,
+        "signed_std": 0.541883111000061
+      },
+      "diff_mean_abs_dsi": -0.09984174370765686,
+      "rel_change_mean_abs_dsi": -0.19748824834823608,
+      "cell_diff_mean": -0.09984178096055984,
+      "cell_diff_median": -0.023480065166950226,
+      "cell_frac_decreased": 0.6081830790568654,
+      "fwd_corr": 0.9174209277008084,
+      "bwd_corr": 0.912019314095873,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/038/chkpts/chkpt_00000"
+    },
+    {
+      "model": 39,
+      "ckpt_sha16": "75a17b1c5ef2db42",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.38473033905029297,
+        "median_abs_dsi": 0.21977835893630981,
+        "frac_abs_gt_0.5": 0.32940360610263525,
+        "signed_mean": -0.02484271116554737,
+        "signed_std": 0.5378850102424622
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.492980033159256,
+        "median_abs_dsi": 0.39398375153541565,
+        "frac_abs_gt_0.5": 0.42302357836338417,
+        "signed_mean": -0.008679745718836784,
+        "signed_std": 0.6216013431549072
+      },
+      "diff_mean_abs_dsi": 0.10824969410896301,
+      "rel_change_mean_abs_dsi": 0.28136515617370605,
+      "cell_diff_mean": 0.10824965685606003,
+      "cell_diff_median": 0.023518553003668785,
+      "cell_frac_decreased": 0.2777392510402219,
+      "fwd_corr": 0.9395181176618826,
+      "bwd_corr": 0.9147109517581975,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/039/chkpts/chkpt_00000"
+    },
+    {
+      "model": 40,
+      "ckpt_sha16": "10a676b7bb485a19",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4179765284061432,
+        "median_abs_dsi": 0.3362125754356384,
+        "frac_abs_gt_0.5": 0.3342579750346741,
+        "signed_mean": -0.12370864301919937,
+        "signed_std": 0.5329983234405518
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.37229645252227783,
+        "median_abs_dsi": 0.2885068655014038,
+        "frac_abs_gt_0.5": 0.28744798890429957,
+        "signed_mean": -0.029763739556074142,
+        "signed_std": 0.4970057010650635
+      },
+      "diff_mean_abs_dsi": -0.045680075883865356,
+      "rel_change_mean_abs_dsi": -0.10928863286972046,
+      "cell_diff_mean": -0.045680079609155655,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.492371705963939,
+      "fwd_corr": 0.9473367569106064,
+      "bwd_corr": 0.9495937495048611,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/040/chkpts/chkpt_00000"
+    },
+    {
+      "model": 41,
+      "ckpt_sha16": "18956d65ef43738d",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3888811469078064,
+        "median_abs_dsi": 0.24302783608436584,
+        "frac_abs_gt_0.5": 0.3248959778085992,
+        "signed_mean": -0.0521586574614048,
+        "signed_std": 0.524627149105072
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3272317051887512,
+        "median_abs_dsi": 0.1914955973625183,
+        "frac_abs_gt_0.5": 0.23855755894590847,
+        "signed_mean": 0.024562491104006767,
+        "signed_std": 0.47180187702178955
+      },
+      "diff_mean_abs_dsi": -0.061649441719055176,
+      "rel_change_mean_abs_dsi": -0.15853029489517212,
+      "cell_diff_mean": -0.06164941191673279,
+      "cell_diff_median": -0.006430394947528839,
+      "cell_frac_decreased": 0.5537447988904299,
+      "fwd_corr": 0.9700890638262774,
+      "bwd_corr": 0.9720523116798623,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/041/chkpts/chkpt_00000"
+    },
+    {
+      "model": 42,
+      "ckpt_sha16": "84085b7f910ff768",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.36393845081329346,
+        "median_abs_dsi": 0.1434098482131958,
+        "frac_abs_gt_0.5": 0.3013176144244105,
+        "signed_mean": 0.05959660932421684,
+        "signed_std": 0.5310776233673096
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3432042896747589,
+        "median_abs_dsi": 0.13538452982902527,
+        "frac_abs_gt_0.5": 0.2857142857142857,
+        "signed_mean": 0.08840308338403702,
+        "signed_std": 0.5032875537872314
+      },
+      "diff_mean_abs_dsi": -0.020734161138534546,
+      "rel_change_mean_abs_dsi": -0.056971609592437744,
+      "cell_diff_mean": -0.020734161138534546,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.45041608876560335,
+      "fwd_corr": 0.9610860229476837,
+      "bwd_corr": 0.9484865746508707,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/042/chkpts/chkpt_00000"
+    },
+    {
+      "model": 43,
+      "ckpt_sha16": "e65eca2cef34088c",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.4082924723625183,
+        "median_abs_dsi": 0.2945249378681183,
+        "frac_abs_gt_0.5": 0.3224687933425798,
+        "signed_mean": -0.10952582955360413,
+        "signed_std": 0.5232216715812683
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.37842196226119995,
+        "median_abs_dsi": 0.25308650732040405,
+        "frac_abs_gt_0.5": 0.2950762829403606,
+        "signed_mean": -0.11904370039701462,
+        "signed_std": 0.4943280816078186
+      },
+      "diff_mean_abs_dsi": -0.02987051010131836,
+      "rel_change_mean_abs_dsi": -0.07315957546234131,
+      "cell_diff_mean": -0.029870523139834404,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.4736477115117892,
+      "fwd_corr": 0.8811752181079219,
+      "bwd_corr": 0.8822912983177883,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/043/chkpts/chkpt_00000"
+    },
+    {
+      "model": 44,
+      "ckpt_sha16": "77f3c86e684f4c07",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5369654893875122,
+        "median_abs_dsi": 0.4489787817001343,
+        "frac_abs_gt_0.5": 0.48231622746185854,
+        "signed_mean": -0.050058044493198395,
+        "signed_std": 0.6696344017982483
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.512505292892456,
+        "median_abs_dsi": 0.3715900182723999,
+        "frac_abs_gt_0.5": 0.4535367545076283,
+        "signed_mean": -0.1063595563173294,
+        "signed_std": 0.6491855382919312
+      },
+      "diff_mean_abs_dsi": -0.024460196495056152,
+      "rel_change_mean_abs_dsi": -0.04555267095565796,
+      "cell_diff_mean": -0.024460148066282272,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.41158113730929263,
+      "fwd_corr": 0.9648775957797717,
+      "bwd_corr": 0.942773778240882,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/044/chkpts/chkpt_00000"
+    },
+    {
+      "model": 45,
+      "ckpt_sha16": "6750358e06586ceb",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.1977308839559555,
+        "median_abs_dsi": 0.07657106220722198,
+        "frac_abs_gt_0.5": 0.11373092926490985,
+        "signed_mean": -0.030080299824476242,
+        "signed_std": 0.3282740116119385
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.20865803956985474,
+        "median_abs_dsi": 0.10211504250764847,
+        "frac_abs_gt_0.5": 0.11546463245492372,
+        "signed_mean": -0.029738569632172585,
+        "signed_std": 0.33566948771476746
+      },
+      "diff_mean_abs_dsi": 0.010927155613899231,
+      "rel_change_mean_abs_dsi": 0.05526280403137207,
+      "cell_diff_mean": 0.010927167721092701,
+      "cell_diff_median": 0.0011077001690864563,
+      "cell_frac_decreased": 0.4372399445214979,
+      "fwd_corr": 0.9687435899938763,
+      "bwd_corr": 0.9706965154152322,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/045/chkpts/chkpt_00000"
+    },
+    {
+      "model": 46,
+      "ckpt_sha16": "e070e06fd665b82d",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.31363609433174133,
+        "median_abs_dsi": 0.18969851732254028,
+        "frac_abs_gt_0.5": 0.23613037447988905,
+        "signed_mean": 0.006371877621859312,
+        "signed_std": 0.4538193345069885
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.32787278294563293,
+        "median_abs_dsi": 0.1963968575000763,
+        "frac_abs_gt_0.5": 0.25069348127600555,
+        "signed_mean": -0.00375176128000021,
+        "signed_std": 0.4689211845397949
+      },
+      "diff_mean_abs_dsi": 0.014236688613891602,
+      "rel_change_mean_abs_dsi": 0.045392394065856934,
+      "cell_diff_mean": 0.01423671841621399,
+      "cell_diff_median": 0.002288172021508217,
+      "cell_frac_decreased": 0.3973647711511789,
+      "fwd_corr": 0.9801331589832435,
+      "bwd_corr": 0.9796265537644248,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/046/chkpts/chkpt_00000"
+    },
+    {
+      "model": 47,
+      "ckpt_sha16": "01cf80542133a372",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.528550386428833,
+        "median_abs_dsi": 0.47788313031196594,
+        "frac_abs_gt_0.5": 0.4864771151178918,
+        "signed_mean": -0.00930810160934925,
+        "signed_std": 0.6389039754867554
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5299462676048279,
+        "median_abs_dsi": 0.5014218091964722,
+        "frac_abs_gt_0.5": 0.5010402219140083,
+        "signed_mean": -0.038556452840566635,
+        "signed_std": 0.6376843452453613
+      },
+      "diff_mean_abs_dsi": 0.001395881175994873,
+      "rel_change_mean_abs_dsi": 0.002640962600708008,
+      "cell_diff_mean": 0.001395910745486617,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.4119278779472954,
+      "fwd_corr": 0.9351295681580643,
+      "bwd_corr": 0.9452294232689566,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/047/chkpts/chkpt_00000"
+    },
+    {
+      "model": 48,
+      "ckpt_sha16": "a4776f571253ed80",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3032703697681427,
+        "median_abs_dsi": 0.18010956048965454,
+        "frac_abs_gt_0.5": 0.21220527045769763,
+        "signed_mean": 0.010673893615603447,
+        "signed_std": 0.4532809853553772
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.3017677664756775,
+        "median_abs_dsi": 0.17498275637626648,
+        "frac_abs_gt_0.5": 0.21705963938973646,
+        "signed_mean": -0.012862375937402248,
+        "signed_std": 0.45136040449142456
+      },
+      "diff_mean_abs_dsi": -0.00150260329246521,
+      "rel_change_mean_abs_dsi": -0.004954636096954346,
+      "cell_diff_mean": -0.0015025846660137177,
+      "cell_diff_median": 0.0,
+      "cell_frac_decreased": 0.47572815533980584,
+      "fwd_corr": 0.9731783720073692,
+      "bwd_corr": 0.9764819124303838,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/048/chkpts/chkpt_00000"
+    },
+    {
+      "model": 49,
+      "ckpt_sha16": "260ea849f4ce1361",
+      "real": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5559330582618713,
+        "median_abs_dsi": 0.4964587688446045,
+        "frac_abs_gt_0.5": 0.49826629680998613,
+        "signed_mean": -0.06237393990159035,
+        "signed_std": 0.6592541933059692
+      },
+      "r2_s0": {
+        "n_cells": 2884,
+        "mean_abs_dsi": 0.5216423869132996,
+        "median_abs_dsi": 0.41970109939575195,
+        "frac_abs_gt_0.5": 0.4590846047156727,
+        "signed_mean": -0.0376940555870533,
+        "signed_std": 0.6357705593109131
+      },
+      "diff_mean_abs_dsi": -0.03429067134857178,
+      "rel_change_mean_abs_dsi": -0.061681270599365234,
+      "cell_diff_mean": -0.034290678799152374,
+      "cell_diff_median": -0.006966397166252136,
+      "cell_frac_decreased": 0.5204576976421637,
+      "fwd_corr": 0.9624165683720075,
+      "bwd_corr": 0.966072829431823,
+      "ckpt_path": "D:/Projects/flywire-brain/flyvis_data/results/flow/0000/049/chkpts/chkpt_00000"
+    }
+  ],
+  "elapsed_s": 282.6,
+  "env": {
+    "flyvis": "1.2.0",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "sensitivity": {
+    "note": "post-hoc sensitivity on the saved per-model values; primary endpoint unchanged",
+    "real_mean_abs_dsi_ge_0.2": {
+      "n": 49,
+      "mean": 0.03843594753012365,
+      "ci95": [
+        0.026814502294702735,
+        0.050057392765544564
+      ],
+      "t": 6.649831452179868,
+      "p": 2.5330005691661254e-08,
+      "n_excluded": 1,
+      "relative": 0.08073489927424596
+    },
+    "real_mean_abs_dsi_ge_0.3": {
+      "n": 47,
+      "mean": 0.03967776133659038,
+      "ci95": [
+        0.02768688371607153,
+        0.05166863895710923
+      ],
+      "t": 6.660662688503226,
+      "p": 2.9459770218545472e-08,
+      "n_excluded": 3,
+      "relative": 0.08199825965794397
+    },
+    "real_mean_abs_dsi_ge_0.4": {
+      "n": 36,
+      "mean": 0.048065238528781466,
+      "ci95": [
+        0.03629285683506085,
+        0.05983762022250208
+      ],
+      "t": 8.288689948149656,
+      "p": 9.022014430633631e-10,
+      "n_excluded": 14,
+      "relative": 0.09127927354941483
+    },
+    "baseline_vs_diff": {
+      "spearman_rho": 0.3254261704681872,
+      "spearman_p": 0.02110656932330662,
+      "pearson_r": 0.3780016900043486,
+      "pearson_p": 0.0067997725077883295
+    },
+    "per_model_relative_change": {
+      "median": 0.07348420867234548,
+      "mean": 0.07478898829106101,
+      "n_negative": 7
+    }
+  }
+}

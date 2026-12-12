@@ -1,0 +1,87 @@
+{
+ "version": "v2: nuisance subspace spanned by amp + shifts [25, 50, 100]",
+ "pre_registered": {
+  "d_struct_min": 0.5,
+  "vs_random_x": 2,
+  "d_pos_target": "<0.25 (v1 was 0.459)",
+  "d_amp_max": 0.2
+ },
+ "pca_dim": 16,
+ "lambda": 0.01,
+ "n_models": 5,
+ "movies_per_half": 8,
+ "cases": {
+  "same": {
+   "d_struct": 0.499,
+   "d_struct_per_model": [
+    0.694,
+    0.657,
+    0.36,
+    0.612,
+    0.172
+   ],
+   "d_amp": -0.007,
+   "d_pos": {
+    "shift25": 0.0186,
+    "shift50": 0.029,
+    "shift100": 0.0376
+   },
+   "d_pos_mean": 0.0284
+  },
+  "cross_shuffle": {
+   "d_struct": 0.2707,
+   "d_struct_per_model": [
+    0.527,
+    0.382,
+    0.071,
+    0.18,
+    0.193
+   ],
+   "d_amp": -0.007,
+   "d_pos": {
+    "shift25": 0.0186,
+    "shift50": 0.029,
+    "shift100": 0.0376
+   },
+   "d_pos_mean": 0.0284
+  },
+  "cross_stim": {
+   "d_struct": 0.8765,
+   "d_struct_per_model": [
+    0.989,
+    0.915,
+    0.911,
+    1.119,
+    0.449
+   ],
+   "d_amp": -0.0214,
+   "d_pos": {
+    "shift25": -0.0249,
+    "shift50": 0.0327,
+    "shift100": -0.0874
+   },
+   "d_pos_mean": -0.0265
+  },
+  "cross_both": {
+   "d_struct": 0.8086,
+   "d_struct_per_model": [
+    1.49,
+    0.886,
+    0.483,
+    0.725,
+    0.459
+   ],
+   "d_amp": -0.0214,
+   "d_pos": {
+    "shift25": -0.0249,
+    "shift50": 0.0327,
+    "shift100": -0.0874
+   },
+   "d_pos_mean": -0.0265
+  },
+  "random_direction": {
+   "d_struct": 0.0491
+  }
+ },
+ "elapsed_s": 259.4
+}

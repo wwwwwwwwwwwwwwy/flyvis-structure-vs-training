@@ -1,0 +1,1524 @@
+{
+  "status": "ok",
+  "task": "t11 修复重训臂：第四格（打乱结构 + 重新训练）",
+  "protocol": {
+    "stimulus": "移动条 10 帧 dt=1/50 721 列 背景 0.5，条宽 [40, 60, 80, 100, 120]，起点随机，一左一右成对",
+    "feature": "T4a-d 各亚型空间平均响应（4 x 10 = 40 维），空间平均抹掉位置信息",
+    "readout": "固定 z-score（每臂用自己的身体在 64 个校准样本上算，冻结）+ Linear(40 -> 2)，冷初始化 seed=0",
+    "optimizer": "Adam, lr_head 2.0e-03, lr_net 2.0e-05, grad clip 1.0（按 body+head 联合范数）",
+    "stage_gate": "真实结构 + 冻结身体 + 只训读出，eval acc > 0.80（上限 150 步）",
+    "stage_warmup": "每臂自己的结构 + 冻结身体 + 冷读出（同种子），训到 > 0.80（上限 200 步）",
+    "stage_retrain": "解冻 ['nodes_bias', 'nodes_time_const', 'edges_syn_strength']（734 个），与读出同训 200 步；['edges_sign', 'edges_syn_count'] 全程冻结",
+    "eval_movies": 32,
+    "eval_seed": 20260111,
+    "eval_every": {
+      "gate": 25,
+      "warmup": 25,
+      "retrain": 50
+    },
+    "train_batch": 2,
+    "seed": 0
+  },
+  "structure_check": {
+    "specs": {
+      "real": "fib25-fib19_v2.2.json",
+      "r2": "fib25-fib19_v2.2_retino_r2.json"
+    },
+    "n_params": {
+      "real": 3693,
+      "r2": 3693
+    },
+    "trainable_whitelist": [
+      "nodes_bias",
+      "nodes_time_const",
+      "edges_syn_strength"
+    ],
+    "n_trainable": 734,
+    "syn_count_changed_entries": 1409,
+    "syn_count_numel": 2355,
+    "syn_count_max_abs_diff": 3.3349480628967285,
+    "syn_count_sum": {
+      "real": 1509.00341796875,
+      "r2": 1509.0035400390625
+    },
+    "r2_own_syn_count_sum": 1509.0035400390625,
+    "other_tensors_identical_to_real": {
+      "nodes_bias": true,
+      "nodes_time_const": true,
+      "edges_sign": true,
+      "edges_syn_strength": true
+    }
+  },
+  "calibration": {
+    "n": 64,
+    "seed": 999,
+    "per_arm": true,
+    "real": {
+      "feature_mean": 0.04284871369600296,
+      "feature_std": 0.056808024644851685
+    },
+    "r2": {
+      "feature_mean": 0.018017558380961418,
+      "feature_std": 0.04491801932454109
+    },
+    "feature_corr_real_vs_r2": 0.9521196408982802,
+    "feature_max_abs_diff": 0.07645446807146072
+  },
+  "gate": {
+    "tag": "gate_real",
+    "steps_run": 50,
+    "max_steps": 150,
+    "lr_head": 0.002,
+    "curve": [
+      {
+        "step": 0,
+        "eval_acc": 0.34375,
+        "eval_loss": 0.8776188492774963,
+        "sec": 9.0
+      },
+      {
+        "step": 25,
+        "eval_acc": 0.65625,
+        "eval_loss": 0.5804424285888672,
+        "sec": 34.3
+      },
+      {
+        "step": 50,
+        "eval_acc": 0.84375,
+        "eval_loss": 0.39641445875167847,
+        "sec": 57.9
+      }
+    ],
+    "final_acc": 0.84375,
+    "stop_step": 50,
+    "passed": true,
+    "total_s": 57.9
+  },
+  "warmup": {
+    "real": {
+      "tag": "warm_real",
+      "steps_run": 75,
+      "max_steps": 200,
+      "lr_head": 0.002,
+      "curve": [
+        {
+          "step": 0,
+          "eval_acc": 0.34375,
+          "eval_loss": 0.8776188492774963,
+          "sec": 6.8
+        },
+        {
+          "step": 25,
+          "eval_acc": 0.59375,
+          "eval_loss": 0.5703631043434143,
+          "sec": 33.3
+        },
+        {
+          "step": 50,
+          "eval_acc": 0.75,
+          "eval_loss": 0.392609179019928,
+          "sec": 60.6
+        },
+        {
+          "step": 75,
+          "eval_acc": 0.875,
+          "eval_loss": 0.32017645239830017,
+          "sec": 89.2
+        }
+      ],
+      "final_acc": 0.875,
+      "stop_step": 75,
+      "passed": true,
+      "total_s": 89.2
+    },
+    "r2": {
+      "tag": "warm_r2",
+      "steps_run": 150,
+      "max_steps": 200,
+      "lr_head": 0.002,
+      "curve": [
+        {
+          "step": 0,
+          "eval_acc": 0.46875,
+          "eval_loss": 0.8669963479042053,
+          "sec": 10.1
+        },
+        {
+          "step": 25,
+          "eval_acc": 0.5,
+          "eval_loss": 0.7339920997619629,
+          "sec": 41.0
+        },
+        {
+          "step": 50,
+          "eval_acc": 0.71875,
+          "eval_loss": 0.5966498851776123,
+          "sec": 70.0
+        },
+        {
+          "step": 75,
+          "eval_acc": 0.75,
+          "eval_loss": 0.5235390067100525,
+          "sec": 96.6
+        },
+        {
+          "step": 100,
+          "eval_acc": 0.75,
+          "eval_loss": 0.4671591520309448,
+          "sec": 120.4
+        },
+        {
+          "step": 125,
+          "eval_acc": 0.75,
+          "eval_loss": 0.4118727743625641,
+          "sec": 145.9
+        },
+        {
+          "step": 150,
+          "eval_acc": 0.84375,
+          "eval_loss": 0.37375229597091675,
+          "sec": 172.8
+        }
+      ],
+      "final_acc": 0.84375,
+      "stop_step": 150,
+      "passed": true,
+      "total_s": 172.8
+    }
+  },
+  "arms": {
+    "real": {
+      "tag": "real",
+      "steps": 200,
+      "lr_net": 2e-05,
+      "lr_head": 0.002,
+      "curve": [
+        {
+          "step": 0,
+          "eval_acc": 0.875,
+          "eval_loss": 0.32017645239830017,
+          "sec": 0.0
+        },
+        {
+          "step": 50,
+          "eval_acc": 0.90625,
+          "eval_loss": 0.22239293158054352,
+          "train_loss": 0.14825,
+          "sec": 59.5
+        },
+        {
+          "step": 100,
+          "eval_acc": 0.90625,
+          "eval_loss": 0.24069936573505402,
+          "train_loss": 0.07669,
+          "sec": 122.3
+        },
+        {
+          "step": 150,
+          "eval_acc": 0.9375,
+          "eval_loss": 0.13409191370010376,
+          "train_loss": 0.01261,
+          "sec": 187.8
+        },
+        {
+          "step": 200,
+          "eval_acc": 0.96875,
+          "eval_loss": 0.10678203403949738,
+          "train_loss": 0.00398,
+          "sec": 249.8
+        }
+      ],
+      "final_acc": 0.96875,
+      "best_acc": 0.96875,
+      "body_grad_norms_step1": {
+        "nodes_bias": 215.9204864501953,
+        "nodes_time_const": 0.5964477062225342,
+        "edges_syn_strength": 5398.46630859375
+      },
+      "body_grads_present": true,
+      "trained_tensors": [
+        "nodes_bias",
+        "nodes_time_const",
+        "edges_syn_strength"
+      ],
+      "fixed_tensors": [
+        "edges_sign",
+        "edges_syn_count"
+      ],
+      "net_drift_max_abs": {
+        "nodes_bias": 0.0014863014221191406,
+        "nodes_time_const": 0.0018203631043434143,
+        "edges_sign": 0.0,
+        "edges_syn_count": 0.0,
+        "edges_syn_strength": 0.0018559619784355164
+      },
+      "structure_untouched": {
+        "edges_sign": true,
+        "edges_syn_count": true
+      },
+      "total_s": 249.8,
+      "s_per_step": 1.249
+    },
+    "r2": {
+      "tag": "r2",
+      "steps": 200,
+      "lr_net": 2e-05,
+      "lr_head": 0.002,
+      "curve": [
+        {
+          "step": 0,
+          "eval_acc": 0.84375,
+          "eval_loss": 0.37375229597091675,
+          "sec": 0.0
+        },
+        {
+          "step": 50,
+          "eval_acc": 0.84375,
+          "eval_loss": 0.32689353823661804,
+          "train_loss": 0.66195,
+          "sec": 51.2
+        },
+        {
+          "step": 100,
+          "eval_acc": 0.84375,
+          "eval_loss": 0.3370234966278076,
+          "train_loss": 1.0011,
+          "sec": 102.4
+        },
+        {
+          "step": 150,
+          "eval_acc": 0.90625,
+          "eval_loss": 0.2454456388950348,
+          "train_loss": 0.51986,
+          "sec": 162.5
+        },
+        {
+          "step": 200,
+          "eval_acc": 0.75,
+          "eval_loss": 0.4907025098800659,
+          "train_loss": 0.16252,
+          "sec": 229.2
+        }
+      ],
+      "final_acc": 0.75,
+      "best_acc": 0.90625,
+      "body_grad_norms_step1": {
+        "nodes_bias": 133.10372924804688,
+        "nodes_time_const": 1.1900644302368164,
+        "edges_syn_strength": 3306.4365234375
+      },
+      "body_grads_present": true,
+      "trained_tensors": [
+        "nodes_bias",
+        "nodes_time_const",
+        "edges_syn_strength"
+      ],
+      "fixed_tensors": [
+        "edges_sign",
+        "edges_syn_count"
+      ],
+      "net_drift_max_abs": {
+        "nodes_bias": 0.0013376474380493164,
+        "nodes_time_const": 0.002436518669128418,
+        "edges_sign": 0.0,
+        "edges_syn_count": 0.0,
+        "edges_syn_strength": 0.0017501781694591045
+      },
+      "structure_untouched": {
+        "edges_sign": true,
+        "edges_syn_count": true
+      },
+      "total_s": 229.2,
+      "s_per_step": 1.146
+    }
+  },
+  "comparison": {
+    "gate_acc": 0.84375,
+    "warmup_acc": {
+      "real": 0.875,
+      "r2": 0.84375
+    },
+    "warmup_steps": {
+      "real": 75,
+      "r2": 150
+    },
+    "retrain_final_acc": {
+      "real": 0.96875,
+      "r2": 0.75
+    },
+    "retrain_best_acc": {
+      "real": 0.96875,
+      "r2": 0.90625
+    },
+    "delta_r2_minus_real_final": -0.21875,
+    "eval_resolution": 0.03125,
+    "delta_in_units_of_one_movie": -7.0,
+    "s_per_step": {
+      "real": 1.249,
+      "r2": 1.146
+    },
+    "structure_seed_replication": {
+      "n_structures": 4,
+      "delta_ext96_mean": -0.01041664183139801,
+      "delta_ext96_range": [
+        -0.03125,
+        0.020833373069763184
+      ],
+      "n_at_or_above_real": 1,
+      "ext_resolution": 0.010416666666666666,
+      "read_as": "主结果里 r2 终值 0.750（-0.219）是 32 片 eval 的单点读数；4 个结构种子的 96 片端点差在 -0.031 到 +0.021 之间，均值 -0.010。"
+    },
+    "structure_seed_replication_runtime_s": 1909.7
+  },
+  "prior_attempt_reference": {
+    "file": "results/flyvis_train_two_arms.json",
+    "why": "旧版从随机初始化训 1500 步，两臂都停在 0.500（ln2）",
+    "content": [
+      {
+        "tag": "real",
+        "spec": "fib25-fib19_v2.2.json",
+        "steps": 1500,
+        "lr": 0.002,
+        "hist": [
+          {
+            "step": 0,
+            "loss": 0.7248934507369995,
+            "acc": 0.5,
+            "sec": 14.6
+          },
+          {
+            "step": 100,
+            "loss": 0.6931426525115967,
+            "acc": 0.5,
+            "sec": 91.9
+          },
+          {
+            "step": 200,
+            "loss": 0.6931321024894714,
+            "acc": 0.44999998807907104,
+            "sec": 165.7
+          },
+          {
+            "step": 300,
+            "loss": 0.6931424140930176,
+            "acc": 0.5,
+            "sec": 237.9
+          },
+          {
+            "step": 400,
+            "loss": 0.6931372880935669,
+            "acc": 0.5,
+            "sec": 309.2
+          },
+          {
+            "step": 500,
+            "loss": 0.6931331157684326,
+            "acc": 0.42500001192092896,
+            "sec": 380.4
+          },
+          {
+            "step": 600,
+            "loss": 0.6931321620941162,
+            "acc": 0.5,
+            "sec": 451.8
+          },
+          {
+            "step": 700,
+            "loss": 0.6931260824203491,
+            "acc": 0.3499999940395355,
+            "sec": 522.4
+          },
+          {
+            "step": 800,
+            "loss": 0.6931616067886353,
+            "acc": 0.42500001192092896,
+            "sec": 593.8
+          },
+          {
+            "step": 900,
+            "loss": 0.6931470632553101,
+            "acc": 0.5,
+            "sec": 664.8
+          },
+          {
+            "step": 1000,
+            "loss": 0.693142294883728,
+            "acc": 0.42500001192092896,
+            "sec": 736.2
+          },
+          {
+            "step": 1100,
+            "loss": 0.693162202835083,
+            "acc": 0.5,
+            "sec": 806.8
+          },
+          {
+            "step": 1200,
+            "loss": 0.6931519508361816,
+            "acc": 0.5,
+            "sec": 884.9
+          },
+          {
+            "step": 1300,
+            "loss": 0.6931573152542114,
+            "acc": 0.5,
+            "sec": 966.4
+          },
+          {
+            "step": 1400,
+            "loss": 0.6931666135787964,
+            "acc": 0.5,
+            "sec": 1039.2
+          },
+          {
+            "step": 1499,
+            "loss": 0.6931524872779846,
+            "acc": 0.5,
+            "sec": 1105.8
+          }
+        ],
+        "final_acc": 0.5,
+        "total_s": 1105.8
+      },
+      {
+        "tag": "graph_random",
+        "spec": "fib25-fib19_v2.2_graphrand.json",
+        "steps": 1500,
+        "lr": 0.002,
+        "hist": [
+          {
+            "step": 0,
+            "loss": 0.780010998249054,
+            "acc": 0.5,
+            "sec": 8.2
+          },
+          {
+            "step": 100,
+            "loss": 0.6931551694869995,
+            "acc": 0.5,
+            "sec": 75.1
+          },
+          {
+            "step": 200,
+            "loss": 0.6931679844856262,
+            "acc": 0.5,
+            "sec": 140.5
+          },
+          {
+            "step": 300,
+            "loss": 0.6931540966033936,
+            "acc": 0.5,
+            "sec": 206.5
+          },
+          {
+            "step": 400,
+            "loss": 0.6931612491607666,
+            "acc": 0.5,
+            "sec": 272.5
+          },
+          {
+            "step": 500,
+            "loss": 0.6931682229042053,
+            "acc": 0.6499999761581421,
+            "sec": 338.7
+          },
+          {
+            "step": 600,
+            "loss": 0.6931673288345337,
+            "acc": 0.5,
+            "sec": 404.9
+          },
+          {
+            "step": 700,
+            "loss": 0.6931707262992859,
+            "acc": 0.5,
+            "sec": 471.6
+          },
+          {
+            "step": 800,
+            "loss": 0.6931284666061401,
+            "acc": 0.5,
+            "sec": 538.4
+          },
+          {
+            "step": 900,
+            "loss": 0.6931483745574951,
+            "acc": 0.5,
+            "sec": 605.1
+          },
+          {
+            "step": 1000,
+            "loss": 0.6931537985801697,
+            "acc": 0.5,
+            "sec": 671.3
+          },
+          {
+            "step": 1100,
+            "loss": 0.6931289434432983,
+            "acc": 0.5,
+            "sec": 737.3
+          },
+          {
+            "step": 1200,
+            "loss": 0.6931402683258057,
+            "acc": 0.5,
+            "sec": 803.9
+          },
+          {
+            "step": 1300,
+            "loss": 0.6931371688842773,
+            "acc": 0.5,
+            "sec": 870.2
+          },
+          {
+            "step": 1400,
+            "loss": 0.6931209564208984,
+            "acc": 0.5,
+            "sec": 936.4
+          },
+          {
+            "step": 1499,
+            "loss": 0.6931413412094116,
+            "acc": 0.5249999761581421,
+            "sec": 1002.9
+          }
+        ],
+        "final_acc": 0.5249999761581421,
+        "total_s": 1002.9
+      }
+    ]
+  },
+  "fix_notes": {
+    "fix_1_warm_start_and_gate": {
+      "symptom": "旧版两臂从小随机初始化训 1500 步，都停在 0.500，第四格无法填",
+      "fix": "官方预训练权重暖启动 + 先过 gate（冻结身体、只训读出、要求 >0.8）",
+      "evidence": "gate / warmup 两段曲线 + prior_attempt_reference"
+    },
+    "fix_2_simulate_not_differentiable": {
+      "symptom": "第一版本轮实现在 net.simulate() 上训练，身体参数漂移全为 0.0，\"重训\"退化成\"冻结身体只训读出\"",
+      "cause": "flyvis/network/network.py::simulate 在 with simulation(self) 内强制所有参数 requires_grad=False（flyvis/utils/nn_utils.py::simulation），响应张量不带梯度",
+      "fix": "训练改走可微前向 net(net.stimulus(), dt, state=st)；eval/gate 仍用 simulate()",
+      "check": "arms[*].body_grad_norms_step1 与 net_drift_max_abs",
+      "superseded_run": "results/flyvis_retrain_two_arms_headonly_superseded.json（drift 全 0）"
+    },
+    "fix_3_two_stage_training": {
+      "symptom": "冷读出 + 同时解冻身体，坏梯度先打烂预训练解（实测 eval loss 0.9→2.5、acc 回到 0.500）",
+      "fix": "两段式：冻结身体把读出征到 >0.8（warm-up），再解冻 734 个自由参数用 lr_net 微调",
+      "check": "warmup 曲线 + retrain 曲线的起点与走势"
+    }
+  },
+  "machine": {
+    "python": "3.12.7",
+    "torch": "2.15.0+cpu",
+    "flyvis": "1.2.0",
+    "threads": 8,
+    "total_s": 875.4
+  },
+  "limits": [
+    "两臂是\"官方权重暖启动后继续训练\"，不是从随机初始化重训；第四格回答\"打乱结构后能不能被重新训练回同一水平\"，不回答\"打乱结构后从零能不能学会\"。",
+    "z-score 每臂各算一份（只看特征均值/方差，不看标签）；两臂共用 real 的尺度会让 r2 初始 loss 从 0.9 变成 6.2（实测），那是尺度错配，不是可学性差异。",
+    "r2 只重配边内非零位移槽的 n_syn（1409/2355 组真变），不动 nodes_bias / time_const / syn_strength / edges_sign，也不覆盖类型级接线（那是 graphrand 臂）。",
+    "任务仍是人工移动条二分类，不是 Sintel 自然光流；测的是\"方向可分类性\"，不是论文的 FRI/DSI。",
+    "主结果这一组（gate / warm-up / 两臂）仍是单结构种子（r2 = seed 0）、单预训练模型（flow/0000/000）、单初始化种子、32 片 eval；但 structure_seed_replication 段已在同预算下补到 4 个结构种子（s0-s3），并用 96 片独立片集做端点，单点差异现在有区间。仍未覆盖：多初始化种子、多预训练模型（50 个里只用了 000）、s4-s9。"
+  ],
+  "structure_seed_replication": {
+    "status": "ok",
+    "purpose": "结构种子配对复现：把 t11 的单种子 -0.219 换成分布",
+    "design": {
+      "paired": true,
+      "same_movie_stream": true,
+      "same_head_init": true,
+      "budget_matches_main_result": true,
+      "main_result_budget": {
+        "arm_steps": 200,
+        "lr_net": 2e-05,
+        "lr_head": 0.002,
+        "arm_eval_every": 50
+      },
+      "movie_stream_seeds": {
+        "warm": 4242,
+        "retrain": 5353
+      },
+      "eval": {
+        "curve_n": 32,
+        "curve_seed": 20260111,
+        "ext_n": 96,
+        "ext_seed": 777001
+      },
+      "budget": {
+        "warm_max": 200,
+        "retrain_steps": 200,
+        "lr_head": 0.002,
+        "lr_net": 2e-05,
+        "eval_every": {
+          "warm": 25,
+          "retrain": 50
+        }
+      }
+    },
+    "real": {
+      "tag": "real",
+      "spec": "fib25-fib19_v2.2.json",
+      "warm": {
+        "tag": "warm_real",
+        "steps_run": 50,
+        "max_steps": 200,
+        "lr_head": 0.002,
+        "curve": [
+          {
+            "step": 0,
+            "eval_acc": 0.34375,
+            "eval_loss": 0.8776188492774963,
+            "sec": 6.9
+          },
+          {
+            "step": 25,
+            "eval_acc": 0.6875,
+            "eval_loss": 0.5689391493797302,
+            "sec": 31.0
+          },
+          {
+            "step": 50,
+            "eval_acc": 0.84375,
+            "eval_loss": 0.42178288102149963,
+            "sec": 55.0
+          }
+        ],
+        "final_acc": 0.84375,
+        "stop_step": 50,
+        "passed": true,
+        "total_s": 55.0
+      },
+      "retrain": {
+        "tag": "real",
+        "steps": 200,
+        "lr_net": 2e-05,
+        "lr_head": 0.002,
+        "curve": [
+          {
+            "step": 0,
+            "eval_acc": 0.84375,
+            "eval_loss": 0.42178288102149963,
+            "sec": 0.0
+          },
+          {
+            "step": 50,
+            "eval_acc": 0.875,
+            "eval_loss": 0.28228119015693665,
+            "train_loss": 0.39341,
+            "sec": 46.4
+          },
+          {
+            "step": 100,
+            "eval_acc": 0.90625,
+            "eval_loss": 0.23631106317043304,
+            "train_loss": 0.36401,
+            "sec": 92.7
+          },
+          {
+            "step": 150,
+            "eval_acc": 0.9375,
+            "eval_loss": 0.1899457722902298,
+            "train_loss": 0.00964,
+            "sec": 139.1
+          },
+          {
+            "step": 200,
+            "eval_acc": 0.90625,
+            "eval_loss": 0.23550626635551453,
+            "train_loss": 0.00082,
+            "sec": 186.0
+          }
+        ],
+        "final_acc": 0.90625,
+        "best_acc": 0.9375,
+        "body_grad_norms_step1": {
+          "nodes_bias": 85.33792114257812,
+          "nodes_time_const": 0.626247763633728,
+          "edges_syn_strength": 2213.508056640625
+        },
+        "body_grads_present": true,
+        "trained_tensors": [
+          "nodes_bias",
+          "nodes_time_const",
+          "edges_syn_strength"
+        ],
+        "fixed_tensors": [
+          "edges_sign",
+          "edges_syn_count"
+        ],
+        "net_drift_max_abs": {
+          "nodes_bias": 0.0015962719917297363,
+          "nodes_time_const": 0.002222001552581787,
+          "edges_sign": 0.0,
+          "edges_syn_count": 0.0,
+          "edges_syn_strength": 0.0023006948176771402
+        },
+        "structure_untouched": {
+          "edges_sign": true,
+          "edges_syn_count": true
+        },
+        "total_s": 186.0,
+        "s_per_step": 0.93
+      },
+      "gate_repro": {
+        "tag": "gate_repro",
+        "steps_run": 50,
+        "max_steps": 100,
+        "lr_head": 0.002,
+        "curve": [
+          {
+            "step": 0,
+            "eval_acc": 0.34375,
+            "eval_loss": 0.8776188492774963,
+            "sec": 7.1
+          },
+          {
+            "step": 25,
+            "eval_acc": 0.6875,
+            "eval_loss": 0.5689391493797302,
+            "sec": 30.9
+          },
+          {
+            "step": 50,
+            "eval_acc": 0.84375,
+            "eval_loss": 0.42178288102149963,
+            "sec": 55.1
+          }
+        ],
+        "final_acc": 0.84375,
+        "stop_step": 50,
+        "passed": true,
+        "total_s": 55.1
+      },
+      "ext_eval": {
+        "n": 96,
+        "before_retrain_acc": 0.8645833134651184,
+        "before_retrain_loss": 0.4037418067455292,
+        "after_retrain_acc": 0.8958333134651184,
+        "after_retrain_loss": 0.30324849486351013,
+        "seed": 777001
+      },
+      "arm_s": 359.3,
+      "syn_count_vs_real": {
+        "changed_entries": 0,
+        "numel": 2355,
+        "max_abs_diff": 0.0
+      }
+    },
+    "structures": [
+      {
+        "tag": "s0",
+        "spec": "fib25-fib19_v2.2_retino_s0.json",
+        "warm": {
+          "tag": "warm_s0",
+          "steps_run": 100,
+          "max_steps": 200,
+          "lr_head": 0.002,
+          "curve": [
+            {
+              "step": 0,
+              "eval_acc": 0.46875,
+              "eval_loss": 0.8669963479042053,
+              "sec": 7.0
+            },
+            {
+              "step": 25,
+              "eval_acc": 0.59375,
+              "eval_loss": 0.6755368113517761,
+              "sec": 31.1
+            },
+            {
+              "step": 50,
+              "eval_acc": 0.6875,
+              "eval_loss": 0.5770533084869385,
+              "sec": 55.1
+            },
+            {
+              "step": 75,
+              "eval_acc": 0.78125,
+              "eval_loss": 0.4979035556316376,
+              "sec": 79.2
+            },
+            {
+              "step": 100,
+              "eval_acc": 0.875,
+              "eval_loss": 0.4323692321777344,
+              "sec": 103.3
+            }
+          ],
+          "final_acc": 0.875,
+          "stop_step": 100,
+          "passed": true,
+          "total_s": 103.3
+        },
+        "retrain": {
+          "tag": "s0",
+          "steps": 200,
+          "lr_net": 2e-05,
+          "lr_head": 0.002,
+          "curve": [
+            {
+              "step": 0,
+              "eval_acc": 0.875,
+              "eval_loss": 0.4323692321777344,
+              "sec": 0.0
+            },
+            {
+              "step": 50,
+              "eval_acc": 0.84375,
+              "eval_loss": 0.33551493287086487,
+              "train_loss": 0.30474,
+              "sec": 46.6
+            },
+            {
+              "step": 100,
+              "eval_acc": 0.96875,
+              "eval_loss": 0.25662973523139954,
+              "train_loss": 0.32627,
+              "sec": 93.0
+            },
+            {
+              "step": 150,
+              "eval_acc": 0.84375,
+              "eval_loss": 0.32675477862358093,
+              "train_loss": 0.02428,
+              "sec": 139.9
+            },
+            {
+              "step": 200,
+              "eval_acc": 0.84375,
+              "eval_loss": 0.2741852402687073,
+              "train_loss": 0.03995,
+              "sec": 186.5
+            }
+          ],
+          "final_acc": 0.84375,
+          "best_acc": 0.96875,
+          "body_grad_norms_step1": {
+            "nodes_bias": 28.194053649902344,
+            "nodes_time_const": 0.44494643807411194,
+            "edges_syn_strength": 702.2556762695312
+          },
+          "body_grads_present": true,
+          "trained_tensors": [
+            "nodes_bias",
+            "nodes_time_const",
+            "edges_syn_strength"
+          ],
+          "fixed_tensors": [
+            "edges_sign",
+            "edges_syn_count"
+          ],
+          "net_drift_max_abs": {
+            "nodes_bias": 0.001060372218489647,
+            "nodes_time_const": 0.001538749784231186,
+            "edges_sign": 0.0,
+            "edges_syn_count": 0.0,
+            "edges_syn_strength": 0.001910526305437088
+          },
+          "structure_untouched": {
+            "edges_sign": true,
+            "edges_syn_count": true
+          },
+          "total_s": 186.5,
+          "s_per_step": 0.933
+        },
+        "gate_repro": null,
+        "ext_eval": {
+          "n": 96,
+          "before_retrain_acc": 0.8541666865348816,
+          "before_retrain_loss": 0.4163798391819,
+          "after_retrain_acc": 0.8645833134651184,
+          "after_retrain_loss": 0.290323406457901,
+          "seed": 777001
+        },
+        "arm_s": 352.1,
+        "syn_count_vs_real": {
+          "changed_entries": 1409,
+          "numel": 2355,
+          "max_abs_diff": 3.3349480628967285
+        }
+      },
+      {
+        "tag": "s1",
+        "spec": "fib25-fib19_v2.2_retino_s1.json",
+        "warm": {
+          "tag": "warm_s1",
+          "steps_run": 175,
+          "max_steps": 200,
+          "lr_head": 0.002,
+          "curve": [
+            {
+              "step": 0,
+              "eval_acc": 0.46875,
+              "eval_loss": 0.8469097018241882,
+              "sec": 7.0
+            },
+            {
+              "step": 25,
+              "eval_acc": 0.40625,
+              "eval_loss": 0.7251960635185242,
+              "sec": 30.9
+            },
+            {
+              "step": 50,
+              "eval_acc": 0.625,
+              "eval_loss": 0.6919909119606018,
+              "sec": 55.1
+            },
+            {
+              "step": 75,
+              "eval_acc": 0.71875,
+              "eval_loss": 0.605094850063324,
+              "sec": 79.2
+            },
+            {
+              "step": 100,
+              "eval_acc": 0.6875,
+              "eval_loss": 0.5318532586097717,
+              "sec": 103.1
+            },
+            {
+              "step": 125,
+              "eval_acc": 0.71875,
+              "eval_loss": 0.49811309576034546,
+              "sec": 127.0
+            },
+            {
+              "step": 150,
+              "eval_acc": 0.75,
+              "eval_loss": 0.5154792666435242,
+              "sec": 150.8
+            },
+            {
+              "step": 175,
+              "eval_acc": 0.8125,
+              "eval_loss": 0.5501539707183838,
+              "sec": 174.5
+            }
+          ],
+          "final_acc": 0.8125,
+          "stop_step": 175,
+          "passed": true,
+          "total_s": 174.5
+        },
+        "retrain": {
+          "tag": "s1",
+          "steps": 200,
+          "lr_net": 2e-05,
+          "lr_head": 0.002,
+          "curve": [
+            {
+              "step": 0,
+              "eval_acc": 0.8125,
+              "eval_loss": 0.5501539707183838,
+              "sec": 0.0
+            },
+            {
+              "step": 50,
+              "eval_acc": 0.78125,
+              "eval_loss": 0.4189458191394806,
+              "train_loss": 0.09965,
+              "sec": 46.1
+            },
+            {
+              "step": 100,
+              "eval_acc": 0.78125,
+              "eval_loss": 0.41563817858695984,
+              "train_loss": 0.2346,
+              "sec": 92.7
+            },
+            {
+              "step": 150,
+              "eval_acc": 0.90625,
+              "eval_loss": 0.2710413932800293,
+              "train_loss": 0.00671,
+              "sec": 138.5
+            },
+            {
+              "step": 200,
+              "eval_acc": 0.90625,
+              "eval_loss": 0.24434643983840942,
+              "train_loss": 0.00367,
+              "sec": 185.0
+            }
+          ],
+          "final_acc": 0.90625,
+          "best_acc": 0.90625,
+          "body_grad_norms_step1": {
+            "nodes_bias": 50.920799255371094,
+            "nodes_time_const": 0.8664487600326538,
+            "edges_syn_strength": 1279.1011962890625
+          },
+          "body_grads_present": true,
+          "trained_tensors": [
+            "nodes_bias",
+            "nodes_time_const",
+            "edges_syn_strength"
+          ],
+          "fixed_tensors": [
+            "edges_sign",
+            "edges_syn_count"
+          ],
+          "net_drift_max_abs": {
+            "nodes_bias": 0.00116807222366333,
+            "nodes_time_const": 0.002082452178001404,
+            "edges_sign": 0.0,
+            "edges_syn_count": 0.0,
+            "edges_syn_strength": 0.0026116115041077137
+          },
+          "structure_untouched": {
+            "edges_sign": true,
+            "edges_syn_count": true
+          },
+          "total_s": 185.0,
+          "s_per_step": 0.925
+        },
+        "gate_repro": null,
+        "ext_eval": {
+          "n": 96,
+          "before_retrain_acc": 0.7916666865348816,
+          "before_retrain_loss": 0.4527777433395386,
+          "after_retrain_acc": 0.8854166865348816,
+          "after_retrain_loss": 0.2349560707807541,
+          "seed": 777001
+        },
+        "arm_s": 421.8,
+        "syn_count_vs_real": {
+          "changed_entries": 1407,
+          "numel": 2355,
+          "max_abs_diff": 3.0734052658081055
+        }
+      },
+      {
+        "tag": "s2",
+        "spec": "fib25-fib19_v2.2_retino_s2.json",
+        "warm": {
+          "tag": "warm_s2",
+          "steps_run": 100,
+          "max_steps": 200,
+          "lr_head": 0.002,
+          "curve": [
+            {
+              "step": 0,
+              "eval_acc": 0.40625,
+              "eval_loss": 1.1205683946609497,
+              "sec": 6.9
+            },
+            {
+              "step": 25,
+              "eval_acc": 0.4375,
+              "eval_loss": 0.8808791637420654,
+              "sec": 30.8
+            },
+            {
+              "step": 50,
+              "eval_acc": 0.5625,
+              "eval_loss": 0.7763823866844177,
+              "sec": 54.7
+            },
+            {
+              "step": 75,
+              "eval_acc": 0.78125,
+              "eval_loss": 0.6310117244720459,
+              "sec": 78.5
+            },
+            {
+              "step": 100,
+              "eval_acc": 0.8125,
+              "eval_loss": 0.5168782472610474,
+              "sec": 102.4
+            }
+          ],
+          "final_acc": 0.8125,
+          "stop_step": 100,
+          "passed": true,
+          "total_s": 102.4
+        },
+        "retrain": {
+          "tag": "s2",
+          "steps": 200,
+          "lr_net": 2e-05,
+          "lr_head": 0.002,
+          "curve": [
+            {
+              "step": 0,
+              "eval_acc": 0.8125,
+              "eval_loss": 0.5168782472610474,
+              "sec": 0.0
+            },
+            {
+              "step": 50,
+              "eval_acc": 0.8125,
+              "eval_loss": 0.4455476701259613,
+              "train_loss": 0.16533,
+              "sec": 46.8
+            },
+            {
+              "step": 100,
+              "eval_acc": 0.71875,
+              "eval_loss": 0.5786760449409485,
+              "train_loss": 0.27032,
+              "sec": 94.1
+            },
+            {
+              "step": 150,
+              "eval_acc": 0.8125,
+              "eval_loss": 0.3258088529109955,
+              "train_loss": 0.01783,
+              "sec": 142.1
+            },
+            {
+              "step": 200,
+              "eval_acc": 0.8125,
+              "eval_loss": 0.41971126198768616,
+              "train_loss": 0.00208,
+              "sec": 189.3
+            }
+          ],
+          "final_acc": 0.8125,
+          "best_acc": 0.8125,
+          "body_grad_norms_step1": {
+            "nodes_bias": 40.28047180175781,
+            "nodes_time_const": 0.3538016676902771,
+            "edges_syn_strength": 936.4203491210938
+          },
+          "body_grads_present": true,
+          "trained_tensors": [
+            "nodes_bias",
+            "nodes_time_const",
+            "edges_syn_strength"
+          ],
+          "fixed_tensors": [
+            "edges_sign",
+            "edges_syn_count"
+          ],
+          "net_drift_max_abs": {
+            "nodes_bias": 0.0016099810600280762,
+            "nodes_time_const": 0.001423954963684082,
+            "edges_sign": 0.0,
+            "edges_syn_count": 0.0,
+            "edges_syn_strength": 0.0021142810583114624
+          },
+          "structure_untouched": {
+            "edges_sign": true,
+            "edges_syn_count": true
+          },
+          "total_s": 189.3,
+          "s_per_step": 0.947
+        },
+        "gate_repro": null,
+        "ext_eval": {
+          "n": 96,
+          "before_retrain_acc": 0.8333333134651184,
+          "before_retrain_loss": 0.41903260350227356,
+          "after_retrain_acc": 0.9166666865348816,
+          "after_retrain_loss": 0.23681123554706573,
+          "seed": 777001
+        },
+        "arm_s": 355.6,
+        "syn_count_vs_real": {
+          "changed_entries": 1406,
+          "numel": 2355,
+          "max_abs_diff": 3.3349480628967285
+        }
+      },
+      {
+        "tag": "s3",
+        "spec": "fib25-fib19_v2.2_retino_s3.json",
+        "warm": {
+          "tag": "warm_s3",
+          "steps_run": 150,
+          "max_steps": 200,
+          "lr_head": 0.002,
+          "curve": [
+            {
+              "step": 0,
+              "eval_acc": 0.34375,
+              "eval_loss": 1.055568814277649,
+              "sec": 6.7
+            },
+            {
+              "step": 25,
+              "eval_acc": 0.34375,
+              "eval_loss": 0.9260007739067078,
+              "sec": 30.0
+            },
+            {
+              "step": 50,
+              "eval_acc": 0.59375,
+              "eval_loss": 0.8330122828483582,
+              "sec": 53.4
+            },
+            {
+              "step": 75,
+              "eval_acc": 0.75,
+              "eval_loss": 0.6658714413642883,
+              "sec": 76.6
+            },
+            {
+              "step": 100,
+              "eval_acc": 0.78125,
+              "eval_loss": 0.5468999147415161,
+              "sec": 99.7
+            },
+            {
+              "step": 125,
+              "eval_acc": 0.78125,
+              "eval_loss": 0.4799564480781555,
+              "sec": 122.9
+            },
+            {
+              "step": 150,
+              "eval_acc": 0.84375,
+              "eval_loss": 0.4804483950138092,
+              "sec": 145.9
+            }
+          ],
+          "final_acc": 0.84375,
+          "stop_step": 150,
+          "passed": true,
+          "total_s": 145.9
+        },
+        "retrain": {
+          "tag": "s3",
+          "steps": 200,
+          "lr_net": 2e-05,
+          "lr_head": 0.002,
+          "curve": [
+            {
+              "step": 0,
+              "eval_acc": 0.84375,
+              "eval_loss": 0.4804483950138092,
+              "sec": 0.0
+            },
+            {
+              "step": 50,
+              "eval_acc": 0.84375,
+              "eval_loss": 0.4513653814792633,
+              "train_loss": 0.02905,
+              "sec": 45.1
+            },
+            {
+              "step": 100,
+              "eval_acc": 0.75,
+              "eval_loss": 0.9329515099525452,
+              "train_loss": 0.20516,
+              "sec": 89.7
+            },
+            {
+              "step": 150,
+              "eval_acc": 0.84375,
+              "eval_loss": 0.5685957670211792,
+              "train_loss": 0.02083,
+              "sec": 135.3
+            },
+            {
+              "step": 200,
+              "eval_acc": 0.8125,
+              "eval_loss": 0.569229006767273,
+              "train_loss": 0.00502,
+              "sec": 180.0
+            }
+          ],
+          "final_acc": 0.8125,
+          "best_acc": 0.84375,
+          "body_grad_norms_step1": {
+            "nodes_bias": 30.941429138183594,
+            "nodes_time_const": 0.5703979134559631,
+            "edges_syn_strength": 635.3131103515625
+          },
+          "body_grads_present": true,
+          "trained_tensors": [
+            "nodes_bias",
+            "nodes_time_const",
+            "edges_syn_strength"
+          ],
+          "fixed_tensors": [
+            "edges_sign",
+            "edges_syn_count"
+          ],
+          "net_drift_max_abs": {
+            "nodes_bias": 0.0014982521533966064,
+            "nodes_time_const": 0.0021372437477111816,
+            "edges_sign": 0.0,
+            "edges_syn_count": 0.0,
+            "edges_syn_strength": 0.0021071936935186386
+          },
+          "structure_untouched": {
+            "edges_sign": true,
+            "edges_syn_count": true
+          },
+          "total_s": 180.0,
+          "s_per_step": 0.9
+        },
+        "gate_repro": null,
+        "ext_eval": {
+          "n": 96,
+          "before_retrain_acc": 0.9166666865348816,
+          "before_retrain_loss": 0.3289051353931427,
+          "after_retrain_acc": 0.875,
+          "after_retrain_loss": 0.3108266592025757,
+          "seed": 777001
+        },
+        "arm_s": 386.6,
+        "syn_count_vs_real": {
+          "changed_entries": 1436,
+          "numel": 2355,
+          "max_abs_diff": 3.3349480628967285
+        }
+      }
+    ],
+    "table": [
+      {
+        "tag": "s0",
+        "spec": "fib25-fib19_v2.2_retino_s0.json",
+        "warm_acc": 0.875,
+        "warm_steps": 100,
+        "retrain_final_acc": 0.84375,
+        "retrain_best_acc": 0.96875,
+        "ext_acc_after_retrain": 0.8645833134651184,
+        "delta_final_vs_real": -0.0625,
+        "delta_ext_vs_real": -0.03125,
+        "syn_count_changed_entries": 1409
+      },
+      {
+        "tag": "s1",
+        "spec": "fib25-fib19_v2.2_retino_s1.json",
+        "warm_acc": 0.8125,
+        "warm_steps": 175,
+        "retrain_final_acc": 0.90625,
+        "retrain_best_acc": 0.90625,
+        "ext_acc_after_retrain": 0.8854166865348816,
+        "delta_final_vs_real": 0.0,
+        "delta_ext_vs_real": -0.010416626930236816,
+        "syn_count_changed_entries": 1407
+      },
+      {
+        "tag": "s2",
+        "spec": "fib25-fib19_v2.2_retino_s2.json",
+        "warm_acc": 0.8125,
+        "warm_steps": 100,
+        "retrain_final_acc": 0.8125,
+        "retrain_best_acc": 0.8125,
+        "ext_acc_after_retrain": 0.9166666865348816,
+        "delta_final_vs_real": -0.09375,
+        "delta_ext_vs_real": 0.020833373069763184,
+        "syn_count_changed_entries": 1406
+      },
+      {
+        "tag": "s3",
+        "spec": "fib25-fib19_v2.2_retino_s3.json",
+        "warm_acc": 0.84375,
+        "warm_steps": 150,
+        "retrain_final_acc": 0.8125,
+        "retrain_best_acc": 0.84375,
+        "ext_acc_after_retrain": 0.875,
+        "delta_final_vs_real": -0.09375,
+        "delta_ext_vs_real": -0.020833313465118408,
+        "syn_count_changed_entries": 1436
+      }
+    ],
+    "summary": {
+      "n_structures": 4,
+      "structure_tag_used_in_main_result": "s0",
+      "real": {
+        "retrain_final_acc": 0.90625,
+        "retrain_best_acc": 0.9375,
+        "ext_acc": 0.8958333134651184
+      },
+      "delta_final": {
+        "mean": -0.0625,
+        "min": -0.09375,
+        "max": 0.0,
+        "values": [
+          -0.0625,
+          0.0,
+          -0.09375,
+          -0.09375
+        ],
+        "n_at_or_above_real": 1
+      },
+      "delta_ext": {
+        "mean": -0.01041664183139801,
+        "min": -0.03125,
+        "max": 0.020833373069763184,
+        "values": [
+          -0.03125,
+          -0.010416626930236816,
+          0.020833373069763184,
+          -0.020833313465118408
+        ],
+        "n_at_or_above_real": 1
+      },
+      "ext_resolution": 0.010416666666666666
+    },
+    "limits": [
+      "结构种子只有 4 个（s0-s3），每臂单读出初始化；给的是区间不是置信区间。",
+      "warm 阶段仍是\"官方权重暖启动\"，不是从零初始化。",
+      "r2 只打乱边内 offsets（n_syn 配到哪个位移），不动类型级接线。"
+    ],
+    "budget_sensitivity_check": {
+      "file": "results/_t11_multiseed_superseded_lr5e5_300step.json",
+      "budget": {
+        "warm_max": 200,
+        "retrain_steps": 300,
+        "lr_head": 0.002,
+        "lr_net": 5e-05,
+        "eval_every": {
+          "warm": 25,
+          "retrain": 75
+        }
+      },
+      "real_ext96": 0.9479166865348816,
+      "delta_ext": {
+        "mean": -0.07291668653488159,
+        "min": -0.11458337306976318,
+        "max": -0.04166668653488159,
+        "values": [
+          -0.11458337306976318,
+          -0.04166668653488159,
+          -0.0625,
+          -0.07291668653488159
+        ],
+        "n_at_or_above_real": 0
+      },
+      "n_at_or_above_real": 0,
+      "note": "同设计、不同预算（lr_net 5e-5、300 步）下 Δext 仍是负的（均值 -0.073，4/4 低于 real），但量级比规范预算（-0.010）大 7 倍：说明\"打乱结构的劣势\"对预算敏感，预算越大真实结构反超越多，不能把两个预算的数混着报。"
+    },
+    "spec_audit": {
+      "file": "results/_t11_structure_seed_spec_audit.json",
+      "all_pass": true,
+      "per_structure": {
+        "s0": {
+          "pass": true,
+          "changed_syn_slots": 1409,
+          "total_syn_slots": 2140
+        },
+        "s1": {
+          "pass": true,
+          "changed_syn_slots": 1407,
+          "total_syn_slots": 2140
+        },
+        "s2": {
+          "pass": true,
+          "changed_syn_slots": 1406,
+          "total_syn_slots": 2140
+        },
+        "s3": {
+          "pass": true,
+          "changed_syn_slots": 1436,
+          "total_syn_slots": 2140
+        }
+      },
+      "checked": "边数 / 类型对集合 / 每边位移长度 / 每边位移 (du,dv) 集合 / 总突触数 / nodes 全同"
+    },
+    "single_run_noise": {
+      "main_run_real_final_acc": 0.96875,
+      "replication_real_final_acc": 0.90625,
+      "diff": -0.0625,
+      "why": "同一协议、同一预训练模型，只换了训练片流的随机种子（主结果 rng seed 0，复现 4242/5353），real 臂 32 片端点就差这么多。所以主结果里 r2 的 -0.219 单点不能当效应量。"
+    }
+  }
+}

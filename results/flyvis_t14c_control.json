@@ -1,0 +1,43 @@
+{
+ "n_movies": 60,
+ "conditions": {
+  "A_original": "bar sweeps to the far edge (as in t14)",
+  "B_shuffled": "same movies, frames randomly permuted",
+  "C_mirrored": "both directions cover the same [s0, s0+D], reversed order",
+  "D_label_permuted": "mirrored features, labels permuted"
+ },
+ "protocol": "features = T4a-d per-frame spatial mean (4x20), 5-fold CV logistic regression",
+ "rows": [
+  {
+   "arm": "random_real",
+   "A_original": 0.9167,
+   "A_original_sd": 0.0527,
+   "B_shuffled": 0.95,
+   "B_shuffled_sd": 0.0667,
+   "C_mirrored": 0.7167,
+   "C_mirrored_sd": 0.113,
+   "D_label_permuted": 0.4333
+  },
+  {
+   "arm": "random_s0",
+   "A_original": 0.9667,
+   "A_original_sd": 0.0408,
+   "B_shuffled": 0.9333,
+   "B_shuffled_sd": 0.0624,
+   "C_mirrored": 0.8333,
+   "C_mirrored_sd": 0.1054,
+   "D_label_permuted": 0.4333
+  },
+  {
+   "arm": "trained",
+   "A_original": 1.0,
+   "A_original_sd": 0.0,
+   "B_shuffled": 0.6,
+   "B_shuffled_sd": 0.1616,
+   "C_mirrored": 1.0,
+   "C_mirrored_sd": 0.0,
+   "D_label_permuted": 0.4
+  }
+ ],
+ "elapsed_s": 249.7
+}

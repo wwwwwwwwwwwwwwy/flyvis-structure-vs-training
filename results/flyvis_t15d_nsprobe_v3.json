@@ -1,0 +1,67 @@
+{
+ "version": "v3: structure direction averaged over {s0,s1}, tested on unseen s2",
+ "pre_registered": {
+  "d_struct_min": 0.5,
+  "vs_random_x": 2,
+  "d_amp_max": 0.2,
+  "d_pos_mean_max": 0.25,
+  "beat_v2_cross_shuffle": 0.271
+ },
+ "pca_dim": 16,
+ "lambda": 0.01,
+ "n_models": 5,
+ "cases": {
+  "fit_s0_test_s0": {
+   "d_struct": 0.499,
+   "per_model": [
+    0.694,
+    0.657,
+    0.36,
+    0.612,
+    0.172
+   ],
+   "d_amp": -0.007,
+   "d_pos_mean": 0.0284
+  },
+  "fit_s0_test_s2": {
+   "d_struct": 0.5405,
+   "per_model": [
+    0.567,
+    0.723,
+    0.639,
+    0.619,
+    0.154
+   ],
+   "d_amp": -0.007,
+   "d_pos_mean": 0.0284
+  },
+  "fit_s0s1_test_s2": {
+   "d_struct": 0.6633,
+   "per_model": [
+    0.743,
+    0.807,
+    0.547,
+    0.977,
+    0.242
+   ],
+   "d_amp": -0.0216,
+   "d_pos_mean": -0.0827
+  },
+  "fit_s0s1_test_s2_B": {
+   "d_struct": 1.5354,
+   "per_model": [
+    1.509,
+    1.745,
+    1.121,
+    1.875,
+    1.427
+   ],
+   "d_amp": -0.0628,
+   "d_pos_mean": -0.0816
+  },
+  "random_direction": {
+   "d_struct": 0.0782
+  }
+ },
+ "elapsed_s": 321.5
+}

@@ -1,0 +1,276 @@
+{
+  "inputs": {
+    "mine": "results/flyvis_r2_dsi_multiseed.json",
+    "verifier_n50": "results/flyvis_r2_dsi_p2_n50_verifier.json"
+  },
+  "design": {
+    "n_seeds": 10,
+    "models": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "cells": "nested under model"
+  },
+  "anova": {
+    "grand_mean_diff": -0.11847818505345273,
+    "seed_means": [
+      -0.10723,
+      -0.12707,
+      -0.11141,
+      -0.10121,
+      -0.13742,
+      -0.1058,
+      -0.08674,
+      -0.18005,
+      -0.14532,
+      -0.08252
+    ],
+    "ms_between_seeds": 0.0043781102757052374,
+    "ms_within_seed_across_models": 0.016092525476502466,
+    "sigma_seed_shared_sd": 0.0,
+    "icc_seed": 0.0,
+    "observed_sd_of_seed_means": 0.029590911698375355,
+    "predicted_sd_if_seed_effects_independent": 0.05673187019040086,
+    "note": "观测到的种子均值 sd（0.0296）**小于**「σ_seed=0 时」的预期（sqrt(ms_within/5)=0.0567）。这说明种子之间没有可检出的共享偏移（σ_seed≈0、ICC≈0），而不是有共同方向偏移；ms_within 里主要成分是「模型固定效应」（每个种子都在、因而不进入种子均值的方差），所以用 ms_within/n_models 当预期会高估种子均值 sd。"
+  },
+  "seed_sampling_sd": {
+    "for_5_model_mean": 0.05673187019040086,
+    "for_50_model_mean": 0.017940192572267706
+  },
+  "population_estimate": {
+    "verifier_n50_mean_diff": -0.05910999558866024,
+    "verifier_sem_model_only": 0.011405774425045284,
+    "verifier_ci95_model_only": [
+      -0.08203075743351324,
+      -0.036189233743807246
+    ],
+    "seed_sampling_sd_bounds": {
+      "lower": 0.0,
+      "upper": 0.029590911698375355,
+      "upper_basis": "10 种子 × 5 模型的种子均值 sd；50 模型均值只会更小，取它作保守上界"
+    },
+    "combined": {
+      "seed_term_lower_0": {
+        "combined_se": 0.011405774425045284,
+        "ci95": [
+          -0.08203075743351324,
+          -0.036189233743807246
+        ],
+        "ci_half_width": 0.02292076184485299
+      },
+      "seed_term_upper_observed": {
+        "combined_se": 0.031712990167690976,
+        "ci95": [
+          -0.12283963532497505,
+          0.004619644147654582
+        ],
+        "ci_half_width": 0.06372963973631482
+      }
+    },
+    "note": "verifier 的 CI 只含模型抽样；种子抽样最多再贡献上界 0.030 的 sd，所以总体 CI 半宽落在 0.023(下界) ~ 0.064(上界) 之间"
+  },
+  "cross_check_n50": {
+    "n_models": 50,
+    "corr_real_vs_diff": -0.6640104804259064,
+    "corr_p": 1.4656540177097083e-07,
+    "fit": {
+      "intercept": 0.06114496641157086,
+      "slope": -0.4247002666315116
+    },
+    "mean_real": 0.28315254651010036,
+    "mean_diff": -0.05910999558866024,
+    "n_negative": 39,
+    "note": "用 verifier 的逐模型值重算，核对他报的 corr=-0.664 / Δ≈0.061-0.425*real"
+  },
+  "seed_component_per_arm": {
+    "arm_a_models_0_4": {
+      "n_seeds": 10,
+      "n_models": 5,
+      "seed_means": [
+        -0.10723,
+        -0.12707,
+        -0.11141,
+        -0.10121,
+        -0.13742,
+        -0.1058,
+        -0.08674,
+        -0.18005,
+        -0.14532,
+        -0.08252
+      ],
+      "obs_sd_of_seed_means": 0.029590911698375355,
+      "ms_between_seeds": 0.0043781102757052374,
+      "ms_within_seed": 0.016092525476502466,
+      "sigma_seed_sd": 0.0,
+      "icc_seed": 0.0,
+      "expected_sd_if_sigma_seed_zero": 0.05673187019040086
+    },
+    "arm_b_models_5_9": {
+      "n_seeds": 10,
+      "n_models": 5,
+      "seed_means": [
+        -0.12416,
+        -0.09883,
+        -0.06597,
+        -0.09414,
+        -0.12713,
+        -0.10291,
+        -0.02692,
+        -0.12626,
+        -0.08474,
+        -0.08159
+      ],
+      "obs_sd_of_seed_means": 0.03103910973350087,
+      "ms_between_seeds": 0.004817131665241543,
+      "ms_within_seed": 0.004036594445088814,
+      "sigma_seed_sd": 0.012494296460007093,
+      "icc_seed": 0.03723313704598606,
+      "expected_sd_if_sigma_seed_zero": 0.028413357580859094
+    },
+    "bound_used_for_population": {
+      "lower": 0.0,
+      "upper": 0.029590911698375355,
+      "why": "两臂 σ_seed 分别为 0.0000 / 0.0125（量级 ≤0.01），但只有 10 个种子，无法排除更大的种子效应，故用观测种子均值 sd 作保守上界"
+    }
+  },
+  "corrections": [
+    {
+      "date": "2026-12-12",
+      "by": "verifier 复核指出",
+      "what": "原 anova.note 把「观测 sd 小于独立预测」解释成「种子有共同方向偏移」，因果写反",
+      "fix": "改为「观测 sd 更小 ⇒ 无可检出的共享种子偏移（σ_seed≈0）」，并补两臂方差分解表（0-4 与 5-9）",
+      "numbers_unchanged": true
+    },
+    {
+      "date": "2026-12-12",
+      "by": "captain / verifier 口径对齐",
+      "what": "0.006016 与 0.016093 的分歧不是数据不同，而是变量选择不同（y=r2 的 mean|DSI| vs 配对差 y-real_j），且 abs() 会吃掉符号",
+      "fix": "两者并列记录；主口径改用交互项 MS（与 y/diff 选择无关，0-4 0.003915、5-9 0.002006）",
+      "numbers_unchanged": true
+    }
+  ],
+  "sigma_seed_under_definitions": {
+    "arms": {
+      "models_0_4": {
+        "n_seeds": 10,
+        "n_models": 5,
+        "ms_between_seeds": 0.0043781102757052374,
+        "ms_interaction_df36": 0.0039149657492991595,
+        "ms_within_seed_meanvar": 0.016092525476502466,
+        "per_seed_variances": [
+          0.02116,
+          0.01156,
+          0.01557,
+          0.00621,
+          0.015,
+          0.01822,
+          0.02195,
+          0.00888,
+          0.01977,
+          0.0226
+        ],
+        "sigma_seed_err_interaction": 0.009624391164183612,
+        "sigma_seed_err_within_meanvar": 0.0,
+        "sigma_seed_range": [
+          0.0,
+          0.009624391164183612
+        ]
+      },
+      "models_5_9": {
+        "n_seeds": 10,
+        "n_models": 5,
+        "ms_between_seeds": 0.004817131665241543,
+        "ms_interaction_df36": 0.0020055729735159954,
+        "ms_within_seed_meanvar": 0.004036594445088814,
+        "per_seed_variances": [
+          0.00452,
+          0.00641,
+          0.00453,
+          0.00042,
+          0.00261,
+          0.00101,
+          0.00092,
+          0.00453,
+          0.00938,
+          0.00604
+        ],
+        "sigma_seed_err_interaction": 0.023713113214951544,
+        "sigma_seed_err_within_meanvar": 0.012494296460007093,
+        "sigma_seed_range": [
+          0.012494296460007093,
+          0.023713113214951544
+        ]
+      }
+    },
+    "max_over_definitions": 0.023713113214951544,
+    "why_three_definitions": "种子效应的方差分量取决于把什么当作误差项：交互项 MS（随机区组，df=(S-1)(M-1)）或种子内模型方差。两种都给不出唯一正确答案，必须并列写",
+    "doc_guidance": "σ_seed 推荐口径（交互项误差）：0-4 臂 0.0096、5-9 臂 0.0237；若用「种子内原始方差」当误差则退化为 0.0000 / 0.0125（低估）。文档可写「σ_seed 依误差项定义 0 ~ 0.024，保守上界 0.03」，三种口径并列。",
+    "unreproducible_from_verifier": {
+      "their_ms_within_for_0_4": 0.00602,
+      "my_ms_within_for_0_4": 0.016092525476502466,
+      "checked_alternatives": {
+        "mean_over_models_var_over_seeds": 0.00401,
+        "interaction_ms_df36": 0.0039149657492991595,
+        "pooled_all_cells_var_ddof1": 0.01394,
+        "ddof0_version": 0.01287
+      },
+      "status": "已复现：captain 的 0.006016 是「y 的种子内方差」，我的 0.016093 是「配对差的种子内方差」，ms_between 两者都是 0.004378，谁都不是错的；差别只在误差项定义",
+      "corr_per_model_mean_r2_vs_real": -0.024932431874232407,
+      "explains_why_diff_spread_larger": "r2 的模型均值跨度 0.223~0.352，而 real 跨度 0.314~0.539，两者相关 -0.025；配对差继承了 real 的跨度，所以组内方差更大"
+    },
+    "arms_with_y": {
+      "models_0_4": {
+        "n_seeds": 10,
+        "n_models": 5,
+        "ms_between_seeds": 0.004378110275705238,
+        "ms_within_raw_y": 0.006016299613062648,
+        "ms_within_raw_diff": 0.016092525476502466,
+        "ms_interaction_df36": 0.0039149657492991595,
+        "ms_interaction_same_for_y": true,
+        "sigma_seed_interaction_err": 0.009624391164183623,
+        "sigma_seed_raw_within_err_y": 0.0,
+        "sigma_seed_raw_within_err_diff": 0.0,
+        "corr_model_mean_r2_vs_real": -0.024932431874232407,
+        "corr_model_mean_paired_diff_vs_real": -0.8954286859261084,
+        "corr_note": "corr_model_mean_r2_vs_real 用 r2 的模型均值；corr_model_mean_paired_diff_vs_real 用配对差的模型均值；两者不同，勿混"
+      },
+      "models_5_9": {
+        "n_seeds": 10,
+        "n_models": 5,
+        "ms_between_seeds": 0.0048171316652415455,
+        "ms_within_raw_y": 0.003900937247715075,
+        "ms_within_raw_diff": 0.004036594445088814,
+        "ms_interaction_df36": 0.0020055729735159954,
+        "ms_interaction_same_for_y": true,
+        "sigma_seed_interaction_err": 0.023713113214951554,
+        "sigma_seed_raw_within_err_y": 0.013536575767353207,
+        "sigma_seed_raw_within_err_diff": 0.012494296460007114,
+        "corr_model_mean_r2_vs_real": 0.4745427577683353,
+        "corr_model_mean_paired_diff_vs_real": -0.5218154014533972,
+        "corr_note": "corr_model_mean_r2_vs_real 用 r2 的模型均值；corr_model_mean_paired_diff_vs_real 用配对差的模型均值；两者不同，勿混"
+      }
+    },
+    "definition_invariant_error": {
+      "ms_interaction_0_4": 0.0039149657492991595,
+      "ms_interaction_5_9": 0.0020055729735159954,
+      "identical_for_y_and_diff": true,
+      "sigma_seed_0_4": 0.009624391164183623,
+      "sigma_seed_5_9": 0.023713113214951554,
+      "why": "两个「种子内原始方差」（y 0.006016 / diff 0.016093）都含模型主效应，不是误差项；交互项 MS 0.003915 与 0.00201 才是，且与用 y 还是用配对差无关。用原始方差当误差会把 σ_seed 压到 0（低估），建议以交互项口径为主。"
+    }
+  },
+  "final": {
+    "status": "stable",
+    "readme": "这是 σ_seed / 总体 CI 的最终口径文件；改结构前请通知 verifier 复核",
+    "key_paths": {
+      "sigma_seed_main": "sigma_seed_under_definitions.arms_with_y",
+      "invariant_error": "sigma_seed_under_definitions.definition_invariant_error",
+      "population_ci": "population_estimate.combined",
+      "n50_cross_check": "cross_check_n50",
+      "corrections": "corrections"
+    }
+  }
+}
